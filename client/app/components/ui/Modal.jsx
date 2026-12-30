@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
@@ -18,7 +18,8 @@ export default function Modal({ open, onClose, title, children, maxWidth = "max-
   const dialogRef = useRef(null);
   const previouslyFocused = useRef(null);
   const shouldReduceMotion = useReducedMotion();
-  const titleId = labelledBy || (title ? "ss-modal-title" : undefined);
+  const id = useId();
+  const titleId = labelledBy || (title ? id : undefined);
 
   useEffect(() => {
     if (!open) return undefined;
@@ -76,7 +77,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = "max-
         >
           <div
             className="absolute inset-0"
-            style={{ background: "rgba(59, 34, 10, 0.5)", backdropFilter: "blur(4px)", WebkitBackdropFilter: "blur(4px)" }}
+            style={{ background: "var(--ss-overlay)", backdropFilter: "blur(4px)", WebkitBackdropFilter: "blur(4px)" }}
           />
           <motion.div
             ref={dialogRef}
@@ -88,7 +89,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = "max-
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.2, ease: [0.32, 0.72, 0, 1] }}
-            className={`relative w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-[var(--ss-radius-modal)] focus:outline-none`}
+            className={`relative w-full ${maxWidth} max-h-[90dvh] overflow-y-auto rounded-[var(--ss-radius-modal)] focus:outline-none`}
             style={{ background: "var(--ss-surface)", boxShadow: "var(--ss-shadow-lg)" }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -98,6 +99,7 @@ export default function Modal({ open, onClose, title, children, maxWidth = "max-
                   {title}
                 </h3>
                 <button
+                  type="button"
                   onClick={onClose}
                   aria-label="Close dialog"
                   className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"

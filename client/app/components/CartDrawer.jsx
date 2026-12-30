@@ -39,7 +39,7 @@ export default function CartDrawer({
       >
         <header className={styles.dialogHeader}>
           <div>
-            <h2 id="cart-title">Your cart</h2>
+            <h2 id="cart-title">Review your order</h2>
             <p className={styles.status}>Table {tableCode}</p>
           </div>
           <button onClick={onClose} aria-label="Close cart">
@@ -97,6 +97,7 @@ export default function CartDrawer({
                   <button
                     onClick={() => onRemove(item.menuItemId)}
                     aria-label={`Remove ${item.name}`}
+                    className="grid min-h-11 min-w-11 place-items-center rounded-lg hover:bg-[var(--ss-danger-tint)]"
                   >
                     <Trash2 size={18} />
                   </button>

@@ -38,10 +38,10 @@ const ROLE_OPTIONS = [
 ];
 
 const INVITE_STATUS_STYLES = {
-  PENDING: { bg: "#EFF6FF", color: "#1D4ED8", label: "Pending" },
-  ACCEPTED: { bg: "#ECFDF5", color: "#065F46", label: "Accepted" },
+  PENDING: { bg: "var(--ss-accent-tint)", color: "var(--ss-accent-dark)", label: "Pending" },
+  ACCEPTED: { bg: "var(--ss-success-tint)", color: "var(--ss-success-ink)", label: "Accepted" },
   EXPIRED: { bg: "#F3F4F6", color: "#6B7280", label: "Expired" },
-  REVOKED: { bg: "#FEF2F2", color: "#991B1B", label: "Revoked" },
+  REVOKED: { bg: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)", label: "Revoked" },
 };
 
 export default function StaffManagementPage() {
@@ -240,12 +240,12 @@ export default function StaffManagementPage() {
     <div className="min-h-screen flex flex-col" style={{ background: "var(--ss-bg)" }}>
       <DashboardHeader title="Staff & Admin Management" subtitle="Admin Portal" />
 
-      <main className="max-w-5xl mx-auto px-4 py-6">
+      <main className="w-full min-w-0 max-w-5xl mx-auto px-4 py-6">
         {/* Accounts / Performance Tab Switcher */}
-        <div className="flex items-center gap-1 p-1 rounded-lg mb-6 w-fit" style={{ background: "var(--color-cream-100)" }}>
+        <div className="flex items-center gap-1 p-1 rounded-lg mb-6 w-fit max-w-full flex-wrap" style={{ background: "var(--color-cream-100)" }}>
           <button
             onClick={() => setViewMode("accounts")}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-black uppercase tracking-wide transition-colors"
+            className="flex items-center gap-1.5 px-2.5 sm:px-4 min-h-10 rounded-md text-xs font-black uppercase tracking-wide transition-colors"
             style={{
               background: viewMode === "accounts" ? "var(--color-brown-900)" : "transparent",
               color: viewMode === "accounts" ? "white" : "var(--color-brown-900)",
@@ -255,7 +255,7 @@ export default function StaffManagementPage() {
           </button>
           <button
             onClick={() => setViewMode("performance")}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-black uppercase tracking-wide transition-colors"
+            className="flex items-center gap-1.5 px-2.5 sm:px-4 min-h-10 rounded-md text-xs font-black uppercase tracking-wide transition-colors"
             style={{
               background: viewMode === "performance" ? "var(--color-brown-900)" : "transparent",
               color: viewMode === "performance" ? "white" : "var(--color-brown-900)",
@@ -265,7 +265,7 @@ export default function StaffManagementPage() {
           </button>
           <button
             onClick={() => setViewMode("invites")}
-            className="flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-black uppercase tracking-wide transition-colors"
+            className="flex items-center gap-1.5 px-2.5 sm:px-4 min-h-10 rounded-md text-xs font-black uppercase tracking-wide transition-colors"
             style={{
               background: viewMode === "invites" ? "var(--color-brown-900)" : "transparent",
               color: viewMode === "invites" ? "white" : "var(--color-brown-900)",
@@ -323,7 +323,7 @@ export default function StaffManagementPage() {
                           <QrCodeIcon size={14} />
                         </button>
                         {invite.computedStatus === "PENDING" && (
-                          <button onClick={() => handleRevokeInvite(invite)} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "#FFEBEE", color: "#C62828" }} title="Revoke">
+                          <button onClick={() => handleRevokeInvite(invite)} className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: "#FFEBEE", color: "var(--ss-danger)" }} title="Revoke">
                             <Trash2 size={14} />
                           </button>
                         )}
@@ -364,7 +364,7 @@ export default function StaffManagementPage() {
                       !r.hasTrackedActivity ? (
                         <span className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>No tracked activity</span>
                       ) : r.recentlyActive ? (
-                        <span className="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full" style={{ background: "#ECFDF5", color: "#065F46" }}>Active</span>
+                        <span className="text-[10px] font-black uppercase tracking-wide px-2 py-0.5 rounded-full" style={{ background: "var(--ss-success-tint)", color: "var(--ss-success-ink)" }}>Active</span>
                       ) : (
                         <span className="text-[10px] font-bold uppercase tracking-wide px-2 py-0.5 rounded-full" style={{ background: "var(--color-cream-100)", color: "var(--color-text-muted)" }}>Inactive</span>
                       ),
@@ -391,7 +391,7 @@ export default function StaffManagementPage() {
             </p>
           </div>
 
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               onClick={() => handleOpenModal("CAPTAIN")}
               className="btn-primary flex items-center gap-1.5"
@@ -416,7 +416,7 @@ export default function StaffManagementPage() {
         </div>
 
         {/* Filter Tabs */}
-        <div className="flex gap-2 mb-6 border-b pb-3" style={{ borderColor: "var(--color-cream-300)" }}>
+        <div className="flex flex-wrap gap-2 mb-6 border-b pb-3" style={{ borderColor: "var(--color-cream-300)" }}>
           {[
             { id: "ALL", label: `ALL ACCOUNTS (${users.length})` },
             { id: "CAPTAIN", label: `CAPTAINS (${captainsCount})` },
@@ -459,12 +459,12 @@ export default function StaffManagementPage() {
             {filteredUsers.map((item) => {
               const isSelf = item.id === currentUser?.id;
               const isAdmin = item.role === "ADMIN";
-              const roleDisplay = { ADMIN: "🛡️ ADMIN", MANAGER: "💼 MANAGER", CAPTAIN: "👨‍✈️ CAPTAIN", KITCHEN: "👨‍🍳 KITCHEN" }[item.role] || item.role;
+              const roleDisplay = item.role;
 
               return (
                 <div
                   key={item.id}
-                  className="flex items-center justify-between p-4 rounded-xl border transition-all"
+                  className="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl border transition-colors"
                   style={{
                     background: "var(--color-surface-elevated)",
                     borderColor: "var(--color-brown-900)",
@@ -494,7 +494,7 @@ export default function StaffManagementPage() {
                           </span>
                         )}
                       </div>
-                      <p className="text-xs font-medium" style={{ color: "var(--color-text-muted)" }}>
+                      <p className="text-xs font-medium break-all" style={{ color: "var(--color-text-muted)" }}>
                         {item.email}
                       </p>
                     </div>
@@ -516,7 +516,7 @@ export default function StaffManagementPage() {
                       <button
                         onClick={() => handleDelete(item)}
                         className="w-8 h-8 rounded-lg flex items-center justify-center transition-colors hover:bg-red-200"
-                        style={{ background: "#FFEBEE", color: "#C62828", border: "1px solid #FFCDD2" }}
+                        style={{ background: "#FFEBEE", color: "var(--ss-danger)", border: "1px solid #FFCDD2" }}
                         title={`Delete ${item.name}`}
                       >
                         <Trash2 size={14} />
@@ -539,7 +539,7 @@ export default function StaffManagementPage() {
       {/* Create User Modal (Captain or Admin) */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={() => setShowModal(false)}>
-          <div className="absolute inset-0" style={{ background: "rgba(61, 39, 16, 0.4)", backdropFilter: "blur(2px)" }} />
+          <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 40%, transparent)", backdropFilter: "blur(2px)" }} />
           <div
             className="relative w-full max-w-sm rounded-2xl p-6 border-2 border-brown-900 shadow-2xl animate-scale-in"
             style={{ background: "var(--color-surface)" }}
@@ -635,7 +635,7 @@ export default function StaffManagementPage() {
       {/* Invite Staff Modal */}
       {showInviteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={() => setShowInviteModal(false)}>
-          <div className="absolute inset-0" style={{ background: "rgba(61, 39, 16, 0.4)", backdropFilter: "blur(2px)" }} />
+          <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 40%, transparent)", backdropFilter: "blur(2px)" }} />
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -697,7 +697,7 @@ export default function StaffManagementPage() {
       <AnimatePresence>
         {viewingInvite && (
           <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={() => setViewingInvite(null)}>
-            <div className="absolute inset-0" style={{ background: "rgba(61, 39, 16, 0.4)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
+            <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 40%, transparent)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}

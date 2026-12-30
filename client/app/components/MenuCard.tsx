@@ -46,6 +46,7 @@ export default function MenuCard({
           <button className={styles.name} onClick={() => setDetail(true)}>
             {item.name}
           </button>
+          {item.description && <p className={styles.description}>{item.description}</p>}
           {food && (
             <p className={styles.meta}>
               {item.isVeg ? "● Vegetarian" : "▲ Non-vegetarian"}

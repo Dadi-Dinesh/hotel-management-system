@@ -45,7 +45,7 @@ function KitchenTicket({
         default: { duration: 0.25 },
       }}
       exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.95 }}
-      className="bg-slate-950 border rounded-xl p-3 flex flex-col gap-2.5 flex-shrink-0"
+      className="bg-[var(--ss-charcoal)] border rounded-xl p-3 flex flex-col gap-2.5 flex-shrink-0"
       style={{ borderColor: priority.isHigh ? "#F59E0B" : "#1E293B" }}
     >
       {/* Header row */}
@@ -57,7 +57,7 @@ function KitchenTicket({
               #{order.orderNumber}
             </span>
           </div>
-          <p className="text-[10px] font-bold text-slate-500 uppercase tracking-wide mt-0.5">
+          <p className="text-[10px] font-bold text-[var(--ss-on-dark)] uppercase tracking-wide mt-0.5">
             Session {shortSessionRef(order.sessionId || order.session?.id)} · {timeStr}
           </p>
         </div>
@@ -72,12 +72,12 @@ function KitchenTicket({
               <Flame size={10} /> High Priority
             </span>
           ) : (
-            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-slate-900 text-slate-500 border border-slate-800">
+            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-[var(--ss-charcoal-raised)] text-[var(--ss-on-dark)] border border-[var(--ss-charcoal-border)]">
               Normal
             </span>
           )}
           {waiterName && (
-            <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide">
+            <span className="text-[10px] font-bold text-[var(--ss-on-dark)] uppercase tracking-wide">
               Waiter: {waiterName}
             </span>
           )}
@@ -89,13 +89,13 @@ function KitchenTicket({
         {groupedItems.map((item) => (
           <div
             key={item.key}
-            className="flex items-center justify-between gap-2 px-2 py-1 rounded-md bg-slate-900/70"
+            className="flex items-center justify-between gap-2 px-2 py-1 rounded-md bg-[var(--ss-charcoal-raised)]/70"
           >
             <div className="flex items-center gap-1.5 min-w-0">
               <span
                 className="w-2.5 h-2.5 rounded-sm flex-shrink-0 border"
                 style={{
-                  background: item.isVeg ? "#065F46" : "#7F1D1D",
+                  background: item.isVeg ? "var(--ss-success-ink)" : "#7F1D1D",
                   borderColor: item.isVeg ? "#10B981" : "#EF4444",
                 }}
                 aria-hidden="true"
@@ -119,7 +119,7 @@ function KitchenTicket({
           <button
             onClick={() => onStartPreparing(order.id)}
             disabled={isUpdating}
-            className="flex-1 min-h-[48px] py-3 text-xs font-black uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 bg-amber-500 text-slate-950 hover:bg-amber-400 active:scale-[0.98] disabled:opacity-50 transition-all"
+            className="flex-1 min-h-[48px] py-3 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 bg-[var(--ss-accent)] text-white hover:bg-[var(--ss-accent-dark)] active:scale-[0.98] disabled:opacity-50 transition-all"
           >
             <Flame size={15} />
             {isUpdating ? "Updating..." : "Start Preparing"}
@@ -129,20 +129,20 @@ function KitchenTicket({
           <button
             onClick={() => onMarkReady(order.id)}
             disabled={isUpdating}
-            className="flex-1 min-h-[48px] py-3 text-xs font-black uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 bg-emerald-500 text-slate-950 hover:bg-emerald-400 active:scale-[0.98] disabled:opacity-50 transition-all"
+            className="flex-1 min-h-[48px] py-3 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 bg-[var(--ss-success-ink)] text-white hover:bg-emerald-800 active:scale-[0.98] disabled:opacity-50 transition-all"
           >
             <Check size={15} />
             {isUpdating ? "Updating..." : "Mark Ready"}
           </button>
         )}
         {column === "READY" && (
-          <span className="flex-1 min-h-[48px] py-3 text-xs font-black uppercase tracking-wider rounded-xl flex items-center justify-center gap-1.5 bg-emerald-950/60 text-emerald-400 border border-emerald-700/50">
+          <span className="flex-1 min-h-[48px] py-3 text-xs font-semibold rounded-xl flex items-center justify-center gap-1.5 bg-emerald-950/60 text-emerald-400 border border-emerald-700/50">
             <Check size={15} /> Sent to Waiter
           </span>
         )}
         <button
           onClick={() => onViewDetails(order)}
-          className="w-12 min-h-[48px] flex-shrink-0 rounded-xl flex items-center justify-center bg-slate-900 border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 active:scale-[0.98] transition-all"
+          className="w-12 min-h-[48px] flex-shrink-0 rounded-xl flex items-center justify-center bg-[var(--ss-charcoal-raised)] border border-[var(--ss-charcoal-border)] text-[var(--ss-on-dark)] hover:text-white hover:bg-[var(--ss-charcoal-border)] active:scale-[0.98] transition-all"
           aria-label="View order details"
           title="View Details"
         >

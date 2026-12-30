@@ -23,8 +23,8 @@ export default function GlobalError({ error, reset }) {
           alignItems: "center",
           justifyContent: "center",
           fontFamily: "system-ui, -apple-system, sans-serif",
-          background: "#F7F4ED",
-          color: "#3B220A",
+          background: "var(--ss-bg)",
+          color: "var(--ss-primary)",
           padding: "24px",
         }}
       >
@@ -41,7 +41,7 @@ export default function GlobalError({ error, reset }) {
               padding: "14px 24px",
               fontSize: 14,
               fontWeight: 600,
-              background: "#E89017",
+              background: "var(--ss-accent)",
               color: "#fff",
               border: "none",
               borderRadius: 16,

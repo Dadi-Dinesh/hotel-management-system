@@ -79,9 +79,9 @@ export default function PlatformDashboardPage() {
         <>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
             <StatCard label="Total Restaurants" value={stats.totalRestaurants} icon={Store} href="/platform/restaurants" tone={{ bg: "var(--ss-accent-tint)", fg: "var(--ss-accent-dark)" }} />
-            <StatCard label="Pending Applications" value={stats.pendingApplications} icon={Clock} href="/platform/applications?status=PENDING" tone={{ bg: "#FEF3C7", fg: "#92400E" }} />
-            <StatCard label="Approved Restaurants" value={stats.approvedApplications} icon={CheckCircle2} href="/platform/applications?status=APPROVED" tone={{ bg: "#ECFDF5", fg: "#065F46" }} />
-            <StatCard label="Rejected Applications" value={stats.rejectedApplications} icon={XCircle} href="/platform/applications?status=REJECTED" tone={{ bg: "#FEF2F2", fg: "#991B1B" }} />
+            <StatCard label="Pending Applications" value={stats.pendingApplications} icon={Clock} href="/platform/applications?status=PENDING" tone={{ bg: "#FEF3C7", fg: "var(--ss-warning-ink)" }} />
+            <StatCard label="Approved Restaurants" value={stats.approvedApplications} icon={CheckCircle2} href="/platform/applications?status=APPROVED" tone={{ bg: "var(--ss-success-tint)", fg: "var(--ss-success-ink)" }} />
+            <StatCard label="Rejected Applications" value={stats.rejectedApplications} icon={XCircle} href="/platform/applications?status=REJECTED" tone={{ bg: "var(--ss-danger-tint)", fg: "var(--ss-danger-ink)" }} />
           </div>
 
           <div className="grid grid-cols-1 xl:grid-cols-3 gap-4 sm:gap-6">

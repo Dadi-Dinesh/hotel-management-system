@@ -111,7 +111,7 @@ export default function PrinterDiscoveryPage() {
                 {networkTesting ? "Testing..." : "Test Connection"}
               </button>
               {networkResult && (
-                <div className="flex items-center gap-2 text-xs mt-1" style={{ color: networkResult.success ? "var(--color-success)" : "#DC2626" }}>
+                <div className="flex items-center gap-2 text-xs mt-1" style={{ color: networkResult.success ? "var(--color-success)" : "var(--ss-danger)" }}>
                   {networkResult.success ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
                   {networkResult.success ? "Reachable" : networkResult.error}
                 </div>
@@ -133,7 +133,7 @@ export default function PrinterDiscoveryPage() {
                 {btPairing ? "Opening picker..." : "Pair Bluetooth Printer"}
               </button>
               {btResult && !btResult.success && (
-                <p className="text-xs mt-1" style={{ color: "#DC2626" }}>{btResult.error}</p>
+                <p className="text-xs mt-1" style={{ color: "var(--ss-danger)" }}>{btResult.error}</p>
               )}
             </>
           ) : (
@@ -162,7 +162,7 @@ function HealthStat({ label, value, ok, neutral }) {
   return (
     <div className="p-2.5 rounded-lg" style={{ background: "var(--color-cream-100)" }}>
       <p className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>{label}</p>
-      <p className="text-xs font-bold" style={{ color: neutral ? "var(--color-brown-900)" : ok ? "var(--color-success)" : "#DC2626" }}>{value}</p>
+      <p className="text-xs font-bold" style={{ color: neutral ? "var(--color-brown-900)" : ok ? "var(--color-success)" : "var(--ss-danger)" }}>{value}</p>
     </div>
   );
 }

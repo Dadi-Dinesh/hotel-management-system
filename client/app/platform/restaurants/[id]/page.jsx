@@ -115,7 +115,7 @@ export default function ClientDetailPage() {
       </div>
 
       {c.isDemo && (
-        <div className="flex items-start gap-2.5 mb-6 p-4 rounded-xl text-sm" style={{ background: "var(--ss-accent-tint)", border: "1px solid rgba(232,144,23,0.35)", color: "var(--ss-accent-dark)" }}>
+        <div className="flex items-start gap-2.5 mb-6 p-4 rounded-xl text-sm" style={{ background: "var(--ss-accent-tint)", border: "1px solid color-mix(in srgb, var(--ss-accent) 35%, transparent)", color: "var(--ss-accent-dark)" }}>
           <Info size={16} className="flex-shrink-0 mt-0.5" />
           This is the ServeSync demo restaurant. Its logins, QR codes and status are protected so public demos keep working.
         </div>

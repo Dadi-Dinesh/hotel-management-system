@@ -11,10 +11,10 @@ import EmptyState from "../../components/EmptyState";
 import toast from "react-hot-toast";
 
 const STATUS_STYLES = {
-  ACTIVE: { bg: "#ECFDF5", color: "#065F46", border: "#A7F3D0", label: "Active" },
-  SCHEDULED: { bg: "#EFF6FF", color: "#1D4ED8", border: "#BFDBFE", label: "Scheduled" },
+  ACTIVE: { bg: "var(--ss-success-tint)", color: "var(--ss-success-ink)", border: "#A7F3D0", label: "Active" },
+  SCHEDULED: { bg: "var(--ss-accent-tint)", color: "var(--ss-accent-dark)", border: "#BFDBFE", label: "Scheduled" },
   EXPIRED: { bg: "#F3F4F6", color: "#6B7280", border: "#E5E7EB", label: "Expired" },
-  DISABLED: { bg: "#FEF2F2", color: "#991B1B", border: "#FECACA", label: "Disabled" },
+  DISABLED: { bg: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)", border: "#FECACA", label: "Disabled" },
 };
 
 function countdown(endsAt) {
@@ -180,7 +180,7 @@ export default function AdminOffersPage() {
       />
 
       <main className="max-w-5xl mx-auto px-4 py-6">
-        <p className="text-xs font-semibold mb-5 p-3 rounded-xl border" style={{ color: "#92400E", background: "#FFFBEB", borderColor: "#FDE68A" }}>
+        <p className="text-xs font-semibold mb-5 p-3 rounded-xl border" style={{ color: "var(--ss-warning-ink)", background: "#FFFBEB", borderColor: "#FDE68A" }}>
           Offers are managed here for marketing/promotional purposes. There is currently no customer-facing coupon redemption flow in checkout, so
           usage count is not auto-incremented from real orders — that would require changes to the ordering flow, which is outside this phase&apos;s scope.
         </p>
@@ -269,8 +269,8 @@ export default function AdminOffersPage() {
                         className="flex-1 py-1.5 text-[11px] font-bold uppercase tracking-wide rounded-lg border transition-colors"
                         style={{
                           borderColor: offer.isEnabled ? "#FCA5A5" : "#A7F3D0",
-                          color: offer.isEnabled ? "#991B1B" : "#065F46",
-                          background: offer.isEnabled ? "#FEF2F2" : "#ECFDF5",
+                          color: offer.isEnabled ? "var(--ss-danger-ink)" : "var(--ss-success-ink)",
+                          background: offer.isEnabled ? "var(--ss-danger-tint)" : "var(--ss-success-tint)",
                         }}
                       >
                         {offer.isEnabled ? "Disable" : "Enable"}
@@ -281,7 +281,7 @@ export default function AdminOffersPage() {
                       <button onClick={() => handleDuplicate(offer)} className="p-1.5 rounded-lg border" style={{ borderColor: "var(--color-border-light)", color: "var(--color-brown-900)" }} title="Duplicate">
                         <Copy size={13} />
                       </button>
-                      <button onClick={() => setDeletingOffer(offer)} className="p-1.5 rounded-lg border" style={{ borderColor: "#FECACA", color: "#991B1B" }} title="Delete">
+                      <button onClick={() => setDeletingOffer(offer)} className="p-1.5 rounded-lg border" style={{ borderColor: "#FECACA", color: "var(--ss-danger-ink)" }} title="Delete">
                         <Trash2 size={13} />
                       </button>
                     </div>
@@ -296,7 +296,7 @@ export default function AdminOffersPage() {
       {/* Create / Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={() => setModalOpen(false)}>
-          <div className="absolute inset-0" style={{ background: "rgba(61, 39, 16, 0.4)", backdropFilter: "blur(2px)" }} />
+          <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 40%, transparent)", backdropFilter: "blur(2px)" }} />
           <div
             className="relative w-full max-w-md rounded-2xl p-6 border-2 max-h-[90vh] overflow-y-auto"
             style={{ background: "var(--color-surface)", borderColor: "var(--color-brown-900)" }}
@@ -371,9 +371,9 @@ export default function AdminOffersPage() {
       {/* Delete confirmation */}
       {deletingOffer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={() => setDeletingOffer(null)}>
-          <div className="absolute inset-0" style={{ background: "rgba(61, 39, 16, 0.4)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
-          <div className="relative w-full max-w-sm rounded-2xl p-6 border-2" style={{ background: "var(--color-surface)", borderColor: "#991B1B" }} onClick={(e) => e.stopPropagation()}>
-            <h3 className="text-base font-bold uppercase tracking-wider mb-3" style={{ color: "#991B1B" }}>Delete &quot;{deletingOffer.title}&quot;?</h3>
+          <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 40%, transparent)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
+          <div className="relative w-full max-w-sm rounded-2xl p-6 border-2" style={{ background: "var(--color-surface)", borderColor: "var(--ss-danger-ink)" }} onClick={(e) => e.stopPropagation()}>
+            <h3 className="text-base font-bold uppercase tracking-wider mb-3" style={{ color: "var(--ss-danger-ink)" }}>Delete &quot;{deletingOffer.title}&quot;?</h3>
             <p className="text-sm mb-5" style={{ color: "var(--color-text-secondary)" }}>This cannot be undone.</p>
             <div className="flex justify-end gap-3">
               <button onClick={() => setDeletingOffer(null)} className="btn-secondary text-xs font-bold uppercase tracking-wider py-2 px-4">Cancel</button>

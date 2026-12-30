@@ -219,7 +219,7 @@ export default function InstallSection() {
                 {/* Decorative Amber Ring / Glow behind the phone */}
                 <div
                   className="absolute inset-0 rounded-[44px] -m-3 border-2 border-dashed pointer-events-none"
-                  style={{ borderColor: "rgba(232, 144, 23, 0.35)" }}
+                  style={{ borderColor: "color-mix(in srgb, var(--ss-accent) 35%, transparent)" }}
                   aria-hidden="true"
                 />
 
@@ -227,7 +227,7 @@ export default function InstallSection() {
                 <div
                   className="relative rounded-[40px] p-3.5 bg-stone-900 border-4 border-stone-800 shadow-2xl"
                   style={{
-                    boxShadow: "0 25px 60px -15px rgba(61, 39, 16, 0.4), inset 0 0 0 1px rgba(255,255,255,0.1)",
+                    boxShadow: "0 25px 60px -15px color-mix(in srgb, var(--ss-primary) 40%, transparent), inset 0 0 0 1px rgba(255,255,255,0.1)",
                   }}
                 >
                   {/* Phone Speaker / Dynamic Island */}
@@ -239,13 +239,13 @@ export default function InstallSection() {
                   <div
                     className="relative rounded-[28px] overflow-hidden p-4 pt-8 text-left flex flex-col justify-between"
                     style={{
-                      background: "linear-gradient(180deg, #FFFDF7 0%, #FFF8EC 100%)",
+                      background: "linear-gradient(180deg, var(--ss-bg) 0%, var(--ss-surface) 100%)",
                       minHeight: "360px",
                     }}
                   >
                     {/* In-app header */}
                     <div>
-                      <div className="flex items-center justify-between border-b pb-3 mb-4" style={{ borderColor: "#E8D8B5" }}>
+                      <div className="flex items-center justify-between border-b pb-3 mb-4" style={{ borderColor: "var(--ss-border)" }}>
                         <div className="flex items-center gap-2">
                           <Image
                             src={PLATFORM_LOGO}
@@ -264,7 +264,7 @@ export default function InstallSection() {
                       </div>
 
                       {/* Mock Table Card */}
-                      <div className="bg-white rounded-xl p-3 border shadow-xs space-y-2 mb-3" style={{ borderColor: "#E8D8B5" }}>
+                      <div className="bg-white rounded-xl p-3 border shadow-xs space-y-2 mb-3" style={{ borderColor: "var(--ss-border)" }}>
                         <div className="flex items-center justify-between">
                           <span className="text-[11px] font-bold text-stone-900">Table T04</span>
                           <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Active</span>
@@ -276,7 +276,7 @@ export default function InstallSection() {
                       </div>
 
                       {/* Mock Quick Action */}
-                      <div className="bg-white rounded-xl p-3 border shadow-xs space-y-1.5" style={{ borderColor: "#E8D8B5" }}>
+                      <div className="bg-white rounded-xl p-3 border shadow-xs space-y-1.5" style={{ borderColor: "var(--ss-border)" }}>
                         <div className="flex items-center justify-between text-[11px] font-bold text-stone-800">
                           <span>Quick Actions</span>
                           <Sparkles size={11} className="text-amber-500" />

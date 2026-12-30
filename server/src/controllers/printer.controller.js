@@ -1,22 +1,17 @@
 const printerService = require("../services/printer/printerService");
 const printerLogger = require("../services/printer/printerLogger");
 
-/**
- * Helper to log full error trace and send HTTP 500 without crashing Express server
- */
 function handlePrinterApiError(res, err, actionName = "Printer Action") {
-  console.error(`💥 [PrinterController] ${actionName} Error:`, err.message);
-  console.error(err.stack || err);
-
-  printerLogger.error(`API Error in ${actionName}:`, {
-    message: err.message,
-    stack: err.stack,
+  printerLogger.error("Printer API operation failed", {
+    action: actionName,
+    code: err.code,
+    name: err.name,
   });
 
   if (!res.headersSent) {
     res.status(500).json({
       success: false,
-      message: err.message || `${actionName} failed. Printer hardware offline or port busy.`,
+      message: "The printer operation failed. Check the printer connection and try again.",
     });
   }
 }

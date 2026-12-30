@@ -50,7 +50,8 @@ export default function TenantThankYouPage() {
         style={{
           width: "6rem",
           height: "6rem",
-          border: "3px solid var(--color-brown-900)",
+          border: "1px solid var(--ss-border)",
+          borderRadius: "var(--ss-radius-modal)",
           background: "var(--color-cream-200)",
           transition: "transform 0.5s ease, opacity 0.5s ease",
           transform: animate ? "scale(1)" : "scale(0.5)",
@@ -74,11 +75,10 @@ export default function TenantThankYouPage() {
         className="text-center max-w-sm w-full"
         style={{ transition: "opacity 0.6s ease 0.15s, transform 0.6s ease 0.15s", opacity: animate ? 1 : 0, transform: animate ? "translateY(0)" : "translateY(16px)" }}
       >
-        <p className="text-5xl mb-4">🙏</p>
-        <h1 className="text-4xl font-black uppercase tracking-tight mb-2" style={{ fontFamily: "var(--font-heading)", color: "var(--color-brown-900)" }}>
+        <h1 className="ss-h1 mb-2" style={{ fontFamily: "var(--font-heading)", color: "var(--color-brown-900)" }}>
           Thank You!
         </h1>
-        <p className="text-lg font-bold mb-6" style={{ color: "var(--color-orange-500)" }}>We hope you enjoyed dining with us ❤️</p>
+        <p className="text-lg font-bold mb-6" style={{ color: "var(--color-orange-500)" }}>We hope you enjoyed dining with us.</p>
 
         {restaurantName && (
           <div className="flex items-center justify-center gap-2 mb-6" style={{ color: "var(--color-brown-900)" }}>
@@ -88,10 +88,10 @@ export default function TenantThankYouPage() {
 
         <div className="space-y-2 mb-10">
           <p className="text-sm font-medium" style={{ color: "var(--color-text-secondary)" }}>&quot;We look forward to serving you again.&quot;</p>
-          <p className="text-sm font-bold mt-3" style={{ color: "var(--color-brown-900)" }}>Visit Again 😊</p>
+          <p className="text-sm font-bold mt-3" style={{ color: "var(--color-brown-900)" }}>See you again</p>
         </div>
 
-        <div className="border p-4" style={{ borderColor: "var(--color-cream-300)", background: "var(--color-cream-100)" }}>
+        <div className="card" style={{ borderColor: "var(--color-cream-300)", background: "var(--color-cream-100)" }}>
           <p className="text-xs font-bold uppercase tracking-widest" style={{ color: "var(--color-text-muted)" }}>Returning to home in</p>
           <p className="text-3xl font-black mt-1" style={{ fontFamily: "var(--font-heading)", color: "var(--color-orange-500)" }}>{countdown}s</p>
         </div>

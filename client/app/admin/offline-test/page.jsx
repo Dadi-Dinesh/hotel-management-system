@@ -118,7 +118,7 @@ export default function OfflineTestPage() {
             <h2 className="text-sm font-black uppercase tracking-wide flex items-center gap-2" style={{ color: "var(--color-brown-900)" }}>
               <HardDrive size={16} style={{ color: "var(--color-orange-500)" }} /> Cache Status
             </h2>
-            <button onClick={handleClearCaches} className="text-[11px] font-bold flex items-center gap-1" style={{ color: "#DC2626" }}>
+            <button onClick={handleClearCaches} className="text-[11px] font-bold flex items-center gap-1" style={{ color: "var(--ss-danger)" }}>
               <Trash2 size={12} /> Clear All
             </button>
           </div>
@@ -159,7 +159,7 @@ export default function OfflineTestPage() {
                     <p className="font-bold" style={{ color: "var(--color-brown-900)" }}>{item.label || item.type}</p>
                     <p className="font-mono text-[10px]" style={{ color: "var(--color-text-muted)" }}>{item.method.toUpperCase()} {item.url}</p>
                   </div>
-                  <button onClick={() => { removeFromQueue(item.id); refresh(); }} className="w-6 h-6 rounded-full flex items-center justify-center" style={{ color: "#DC2626" }}>
+                  <button onClick={() => { removeFromQueue(item.id); refresh(); }} className="w-6 h-6 rounded-full flex items-center justify-center" style={{ color: "var(--ss-danger)" }}>
                     <Trash2 size={12} />
                   </button>
                 </div>
@@ -174,7 +174,7 @@ export default function OfflineTestPage() {
             <button onClick={handleDrain} disabled={draining} className="flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white" style={{ background: "var(--color-orange-500)" }}>
               {draining ? "Draining..." : "Drain Now"}
             </button>
-            <button onClick={handleClearQueue} className="px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border-2" style={{ borderColor: "#DC2626", color: "#DC2626" }}>
+            <button onClick={handleClearQueue} className="px-3 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border-2" style={{ borderColor: "var(--ss-danger)", color: "var(--ss-danger)" }}>
               Clear
             </button>
           </div>

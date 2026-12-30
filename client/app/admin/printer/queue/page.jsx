@@ -10,7 +10,7 @@ import api from "../../../lib/api";
 import toast from "react-hot-toast";
 
 const STATUS_STYLES = {
-  PENDING: { bg: "#EFF6FF", color: "#1D4ED8", label: "Pending" },
+  PENDING: { bg: "var(--ss-accent-tint)", color: "var(--ss-accent-dark)", label: "Pending" },
   PRINTING: { bg: "#FFFBEB", color: "#B45309", label: "Printing" },
 };
 

@@ -1,4 +1,5 @@
 "use client";
+import { customerError } from "../../../../lib/customerError.mjs";
 import { customerJoinPayload } from "../../../../lib/customerAccess";
 
 import { useEffect, useState } from "react";
@@ -96,8 +97,7 @@ export default function TenantTableLandingPage() {
       }
     } catch (error) {
       setLoadError(
-        error.response?.data?.message ||
-          "Unable to load this table. Please check your connection and try again.",
+        customerError(error, "Unable to load this table. Please check your connection and try again."),
       );
     } finally {
       setLoading(false);
@@ -116,7 +116,7 @@ export default function TenantTableLandingPage() {
       localStorage.setItem(`session-${slug}-${tableCode}`, res.data.data.id);
       toast.success("Welcome! Browse the menu and order.");
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to start session");
+      toast.error(customerError(error, "Could not start the session. Please scan your table QR again."));
     } finally {
       setStarting(false);
     }

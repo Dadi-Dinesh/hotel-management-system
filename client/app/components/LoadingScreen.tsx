@@ -26,7 +26,7 @@ export function VegBadge({ className = "" }: { className?: string }) {
 export function NonVegBadge({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`w-4 h-4 sm:w-5 sm:h-5 bg-[#451a03]/90 border border-[#b45309] flex items-center justify-center rounded-[3px] shadow-md backdrop-blur-xs ${className}`}
+      className={`w-4 h-4 sm:w-5 sm:h-5 bg-[var(--ss-primary)]/90 border border-[#b45309] flex items-center justify-center rounded-[3px] shadow-md backdrop-blur-xs ${className}`}
       title="Non-Vegetarian"
     >
       <div className="w-0 h-0 border-l-[3.5px] border-l-transparent border-r-[3.5px] border-r-transparent border-b-[6px] border-b-[#d97706] sm:border-l-[4.5px] sm:border-r-[4.5px] sm:border-b-[8px]" />
@@ -63,21 +63,21 @@ export function Chicken({ className = "" }: { className?: string }) {
       {/* Grill marks & highlights */}
       <path
         d="M48 26 Q 58 36, 68 28"
-        stroke="#78350f"
+        stroke="var(--ss-primary)"
         strokeWidth="2.5"
         strokeLinecap="round"
         opacity="0.7"
       />
       <path
         d="M42 38 Q 54 48, 66 38"
-        stroke="#78350f"
+        stroke="var(--ss-primary)"
         strokeWidth="2.5"
         strokeLinecap="round"
         opacity="0.7"
       />
       <path
         d="M40 50 Q 52 58, 62 48"
-        stroke="#78350f"
+        stroke="var(--ss-primary)"
         strokeWidth="2.5"
         strokeLinecap="round"
         opacity="0.6"
@@ -108,7 +108,7 @@ export function Chicken({ className = "" }: { className?: string }) {
         >
           <stop offset="0%" stopColor="#f59e0b" />
           <stop offset="60%" stopColor="#d97706" />
-          <stop offset="100%" stopColor="#78350f" />
+          <stop offset="100%" stopColor="var(--ss-primary)" />
         </radialGradient>
       </defs>
     </svg>
@@ -162,11 +162,11 @@ export function Roti({ className = "" }: { className?: string }) {
       <ellipse cx="44" cy="42" rx="24" ry="18" fill="#fef08a" opacity="0.4" />
 
       {/* Tandoori charred spots */}
-      <ellipse cx="36" cy="38" rx="5" ry="3.5" fill="#78350f" opacity="0.75" />
-      <ellipse cx="58" cy="44" rx="6" ry="4" fill="#451a03" opacity="0.8" />
-      <ellipse cx="46" cy="62" rx="7" ry="4.5" fill="#78350f" opacity="0.7" />
-      <circle cx="30" cy="54" r="3" fill="#92400e" opacity="0.6" />
-      <circle cx="66" cy="32" r="2.5" fill="#451a03" opacity="0.7" />
+      <ellipse cx="36" cy="38" rx="5" ry="3.5" fill="var(--ss-primary)" opacity="0.75" />
+      <ellipse cx="58" cy="44" rx="6" ry="4" fill="var(--ss-primary)" opacity="0.8" />
+      <ellipse cx="46" cy="62" rx="7" ry="4.5" fill="var(--ss-primary)" opacity="0.7" />
+      <circle cx="30" cy="54" r="3" fill="var(--ss-warning-ink)" opacity="0.6" />
+      <circle cx="66" cy="32" r="2.5" fill="var(--ss-primary)" opacity="0.7" />
 
       {/* Ghee sheen */}
       <path
@@ -235,8 +235,8 @@ export function ColdDrink({ className = "" }: { className?: string }) {
 
       <defs>
         <linearGradient id="drinkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stopColor="#92400e" />
-          <stop offset="50%" stopColor="#451a03" />
+          <stop offset="0%" stopColor="var(--ss-warning-ink)" />
+          <stop offset="50%" stopColor="var(--ss-primary)" />
           <stop offset="100%" stopColor="#1c1917" />
         </linearGradient>
       </defs>
@@ -304,7 +304,7 @@ export function Plate({
         <div className="w-full h-full rounded-full border border-[#fef08a]/30 relative p-3">
           
           {/* Top Left Compartment — Chicken */}
-          <div className="absolute top-4 left-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[#1f1208]/80 flex items-center justify-center p-2 shadow-inner">
+          <div className="absolute top-4 left-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[var(--ss-primary)]/80 flex items-center justify-center p-2 shadow-inner">
             {step >= 3 && (
               <div
                 className="relative w-full h-full flex items-center justify-center"
@@ -321,7 +321,7 @@ export function Plate({
           </div>
 
           {/* Top Right Compartment — Paneer */}
-          <div className="absolute top-4 right-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[#1f1208]/80 flex items-center justify-center p-2 shadow-inner">
+          <div className="absolute top-4 right-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[var(--ss-primary)]/80 flex items-center justify-center p-2 shadow-inner">
             {step >= 3 && (
               <div
                 className="relative w-full h-full flex items-center justify-center"
@@ -339,7 +339,7 @@ export function Plate({
           </div>
 
           {/* Bottom Left Compartment — Roti */}
-          <div className="absolute bottom-4 left-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[#1f1208]/80 flex items-center justify-center p-2 shadow-inner">
+          <div className="absolute bottom-4 left-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[var(--ss-primary)]/80 flex items-center justify-center p-2 shadow-inner">
             {step >= 3 && (
               <div
                 className="relative w-full h-full flex items-center justify-center"
@@ -357,7 +357,7 @@ export function Plate({
           </div>
 
           {/* Bottom Right Compartment — Cold Drink */}
-          <div className="absolute bottom-4 right-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[#1f1208]/80 flex items-center justify-center p-2 shadow-inner">
+          <div className="absolute bottom-4 right-4 w-24 h-24 sm:w-32 sm:h-32 rounded-full border border-[#f59e0b]/20 bg-[var(--ss-primary)]/80 flex items-center justify-center p-2 shadow-inner">
             {step >= 3 && (
               <div
                 className="relative w-full h-full flex items-center justify-center"

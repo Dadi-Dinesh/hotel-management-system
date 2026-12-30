@@ -12,13 +12,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
+import BrandMark from "../ui/BrandMark";
+import WorkspaceNav from "../ui/WorkspaceNav";
 import { Bell, FileText, LayoutDashboard, LogOut, Menu, Settings, Store, X, Activity } from "lucide-react";
 import toast from "react-hot-toast";
 import api from "../../lib/api";
 import { clearAuth, getToken, getUser } from "../../lib/auth";
 import { connectSocket } from "../../lib/socket";
-import { PLATFORM_NAME, PLATFORM_LOGO } from "../../lib/branding";
+import { PLATFORM_NAME } from "../../lib/branding";
 import { timeAgo } from "./PlatformUI";
 
 export const PLATFORM_REFRESH_EVENT = "servesync:platform-refresh";
@@ -27,7 +28,7 @@ const SEEN_KEY = "servesync-platform-notifications-seen";
 const NAV = [
   { href: "/platform", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { href: "/platform/applications", label: "Applications", icon: FileText },
-  { href: "/platform/restaurants", label: "Restaurants / Clients", icon: Store },
+  { href: "/platform/restaurants", label: "Restaurants", icon: Store },
   { href: "/platform/notifications", label: "Notifications", icon: Activity },
   { href: "/platform/settings", label: "Settings", icon: Settings },
 ];
@@ -51,53 +52,16 @@ function writeSeen(ts) {
 function Brand() {
   return (
     <div className="flex items-center gap-2.5 min-w-0">
-      <Image
-        src={PLATFORM_LOGO}
-        alt=""
-        width={36}
-        height={36}
-        className="w-9 h-9 rounded-xl object-contain flex-shrink-0 bg-[#FFFDF8] p-0.5 border border-amber-900/10 shadow-xs"
-      />
+      <BrandMark />
       <div className="min-w-0 leading-tight">
-        <p className="text-[15px] font-bold truncate" style={{ fontFamily: "var(--font-heading)", color: "var(--ss-primary)" }}>
+        <p className="workspace-brand-title text-[15px] font-bold truncate" style={{ fontFamily: "var(--font-heading)" }}>
           {PLATFORM_NAME}
         </p>
-        <p className="text-[11px] font-medium truncate" style={{ color: "var(--ss-secondary)" }}>
+        <p className="workspace-brand-detail text-[11px] font-medium truncate text-[var(--ss-secondary)]">
           Platform Administration
         </p>
       </div>
     </div>
-  );
-}
-
-function NavList({ pathname, onNavigate, pendingCount }) {
-  return (
-    <nav className="flex-1 overflow-y-auto py-3 space-y-0.5" aria-label="Platform navigation">
-      {NAV.map(({ href, label, icon: Icon, exact }) => {
-        const active = exact ? pathname === href : pathname === href || pathname?.startsWith(`${href}/`);
-        return (
-          <Link
-            key={href}
-            href={href}
-            onClick={onNavigate}
-            aria-current={active ? "page" : undefined}
-            className="flex items-center gap-3 mx-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition-colors"
-            style={{
-              background: active ? "var(--ss-accent-tint)" : "transparent",
-              color: active ? "var(--ss-accent-dark)" : "var(--ss-secondary)",
-            }}
-          >
-            <Icon size={18} className="flex-shrink-0" />
-            <span className="truncate flex-1">{label}</span>
-            {href === "/platform/applications" && pendingCount > 0 && (
-              <span className="text-[11px] font-bold px-1.5 min-w-[20px] text-center rounded-full" style={{ background: "var(--ss-accent)", color: "var(--ss-primary)" }}>
-                {pendingCount}
-              </span>
-            )}
-          </Link>
-        );
-      })}
-    </nav>
   );
 }
 
@@ -248,15 +212,15 @@ export default function PlatformShell({ children }) {
     <div className="p-3 border-t flex-shrink-0" style={{ borderColor: "var(--ss-border)" }}>
       {user && (
         <div className="px-3 pb-2 min-w-0">
-          <p className="text-sm font-semibold truncate" style={{ color: "var(--ss-primary)" }}>
+          <p className="text-sm font-semibold truncate workspace-brand-title">
             {user.name}
           </p>
-          <p className="text-xs truncate" style={{ color: "var(--ss-secondary)" }}>
+          <p className="text-xs truncate workspace-brand-detail">
             {user.email}
           </p>
         </div>
       )}
-      <button onClick={logout} className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold" style={{ color: "var(--ss-danger)" }}>
+      <button onClick={logout} className="workspace-sidebar-action w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-semibold">
         <LogOut size={18} /> Log out
       </button>
     </div>
@@ -265,26 +229,26 @@ export default function PlatformShell({ children }) {
   return (
     <div className="min-h-screen flex" style={{ background: "var(--ss-bg)" }}>
       {/* Desktop sidebar */}
-      <aside className="hidden lg:flex flex-col w-64 flex-shrink-0 h-screen sticky top-0 border-r" style={{ background: "var(--ss-surface)", borderColor: "var(--ss-border)" }}>
+      <aside className="workspace-sidebar hidden lg:flex flex-col w-64 flex-shrink-0 h-screen sticky top-0 border-r" style={{ borderColor: "var(--workspace-line)" }}>
         <div className="h-16 px-5 flex items-center border-b flex-shrink-0" style={{ borderColor: "var(--ss-border)" }}>
           <Brand />
         </div>
-        <NavList pathname={pathname} pendingCount={pendingCount} />
+        <WorkspaceNav items={NAV} label="Platform navigation" pathname={pathname} badges={{ "/platform/applications": pendingCount }} />
         {footer}
       </aside>
 
       {/* Mobile drawer */}
       {drawerOpen && (
         <div className="lg:hidden fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Navigation">
-          <div className="absolute inset-0" style={{ background: "rgba(59,34,10,0.45)" }} onClick={() => setDrawerOpen(false)} />
-          <aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] flex flex-col" style={{ background: "var(--ss-surface)", boxShadow: "var(--ss-shadow-lg)" }}>
+          <div className="absolute inset-0" style={{ background: "var(--ss-overlay)" }} onClick={() => setDrawerOpen(false)} />
+          <aside className="workspace-sidebar absolute inset-y-0 left-0 w-72 max-w-[85vw] flex flex-col" style={{ boxShadow: "var(--ss-shadow-lg)" }}>
             <div className="h-16 px-4 flex items-center justify-between border-b flex-shrink-0" style={{ borderColor: "var(--ss-border)" }}>
               <Brand />
               <button onClick={() => setDrawerOpen(false)} aria-label="Close navigation" className="w-9 h-9 flex items-center justify-center" style={{ color: "var(--ss-primary)" }}>
-                <X size={20} />
+                <X size={20} className="text-white" />
               </button>
             </div>
-            <NavList pathname={pathname} pendingCount={pendingCount} onNavigate={() => setDrawerOpen(false)} />
+            <WorkspaceNav items={NAV} label="Platform navigation" pathname={pathname} badges={{ "/platform/applications": pendingCount }} onNavigate={() => setDrawerOpen(false)} />
             {footer}
           </aside>
         </div>
@@ -292,8 +256,7 @@ export default function PlatformShell({ children }) {
 
       <div className="flex-1 min-w-0 flex flex-col">
         <header
-          className="h-16 sticky top-0 z-30 flex items-center justify-between gap-3 px-4 sm:px-6 border-b"
-          style={{ background: "rgba(247,244,237,0.92)", backdropFilter: "blur(8px)", borderColor: "var(--ss-border)" }}
+          className="workspace-topbar h-16 sticky top-0 z-30 flex items-center justify-between gap-3 px-4 sm:px-6 border-b"
         >
           <div className="flex items-center gap-3 min-w-0">
             <button
@@ -308,12 +271,12 @@ export default function PlatformShell({ children }) {
               <Brand />
             </div>
             <p className="hidden lg:block text-sm font-semibold" style={{ color: "var(--ss-secondary)" }}>
-              ServeSync Admin
+              Platform administration
             </p>
           </div>
           <NotificationBell items={activity} unread={unread} onOpen={markSeen} />
         </header>
-        <main className="flex-1 w-full max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">{children}</main>
+        <main className="workspace-main flex-1 w-full max-w-7xl mx-auto px-[var(--ss-page-gutter)] py-6 sm:py-8">{children}</main>
       </div>
     </div>
   );

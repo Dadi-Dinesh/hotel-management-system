@@ -66,10 +66,10 @@ function getCategoryTheme(categoryName = "", isVeg = true) {
   if (name.includes("NON VEG STARTER") || name.includes("NON-VEG STARTER")) {
     return {
       headerBg: "#FEE2E2", // soft red-100
-      headerText: "#991B1B", // red-800
+      headerText: "var(--ss-danger-ink)", // red-800
       accentColor: "#DC2626", // red-600
-      badgeBg: "#FEF2F2",
-      badgeText: "#991B1B",
+      badgeBg: "var(--ss-danger-tint)",
+      badgeText: "var(--ss-danger-ink)",
       badgeBorder: "#FECACA",
       icon: "🟥",
       label: "NON VEG STARTERS",
@@ -92,10 +92,10 @@ function getCategoryTheme(categoryName = "", isVeg = true) {
   if (name.includes("VEG STARTER")) {
     return {
       headerBg: "#D1FAE5", // soft emerald-100
-      headerText: "#065F46", // emerald-800
+      headerText: "var(--ss-success-ink)", // emerald-800
       accentColor: "#059669", // emerald-600
-      badgeBg: "#ECFDF5",
-      badgeText: "#065F46",
+      badgeBg: "var(--ss-success-tint)",
+      badgeText: "var(--ss-success-ink)",
       badgeBorder: "#A7F3D0",
       icon: "🟩",
       label: "VEG STARTERS",
@@ -105,10 +105,10 @@ function getCategoryTheme(categoryName = "", isVeg = true) {
   if (name.includes("VEG CURR")) {
     return {
       headerBg: "#DCFCE7", // soft green-100
-      headerText: "#166534", // green-800
+      headerText: "var(--ss-success-ink)", // green-800
       accentColor: "#16A34A", // green-600
       badgeBg: "#F4FBF7",
-      badgeText: "#166534",
+      badgeText: "var(--ss-success-ink)",
       badgeBorder: "#BBF7D0",
       icon: "🟢",
       label: "VEG CURRY",
@@ -145,20 +145,20 @@ function getCategoryTheme(categoryName = "", isVeg = true) {
   return isVeg
     ? {
         headerBg: "#DCFCE7",
-        headerText: "#166534",
+        headerText: "var(--ss-success-ink)",
         accentColor: "#16A34A",
         badgeBg: "#F4FBF7",
-        badgeText: "#166534",
+        badgeText: "var(--ss-success-ink)",
         badgeBorder: "#BBF7D0",
         icon: "🟢",
         label: name || "VEG ITEMS",
       }
     : {
         headerBg: "#FEE2E2",
-        headerText: "#991B1B",
+        headerText: "var(--ss-danger-ink)",
         accentColor: "#DC2626",
-        badgeBg: "#FEF2F2",
-        badgeText: "#991B1B",
+        badgeBg: "var(--ss-danger-tint)",
+        badgeText: "var(--ss-danger-ink)",
         badgeBorder: "#FECACA",
         icon: "🟥",
         label: name || "NON VEG ITEMS",
@@ -234,10 +234,10 @@ function getTableBreakdownForDish(dishName, orders = []) {
 /** Small header stat chip — hoisted outside the component so it isn't recreated every render. */
 function StatChip({ icon, label, value, color }) {
   return (
-    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 flex-shrink-0">
+    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[var(--ss-charcoal-raised)] border border-[var(--ss-charcoal-border)] flex-shrink-0">
       <span style={{ color }}>{icon}</span>
       <span className="text-xs font-black text-white tabular-nums">{value}</span>
-      <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wide hidden sm:inline">{label}</span>
+      <span className="text-[10px] font-bold text-[var(--ss-on-dark)] uppercase tracking-wide hidden sm:inline">{label}</span>
     </div>
   );
 }
@@ -369,7 +369,7 @@ export default function KitchenDashboard() {
 
       toast(`🔔 New order #${newOrder.orderNumber} (Table ${newOrder.tableCode || "QR"})!`, {
         duration: 5000,
-        style: { background: "#1E293B", color: "#F8FAFC", border: "1px solid #3B82F6" },
+        style: { background: "#1E293B", color: "var(--ss-bg)", border: "1px solid #3B82F6" },
       });
 
       fetchAllKitchenData();
@@ -399,7 +399,7 @@ export default function KitchenDashboard() {
         toast.success("🔥 Kitchen Live Mode Activated by Captain!");
       } else {
         toast("⏸️ Kitchen Live Mode Paused by Captain", {
-          style: { background: "#FEF2F2", color: "#991B1B", border: "1px solid #FCA5A5" },
+          style: { background: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)", border: "1px solid #FCA5A5" },
         });
       }
     };
@@ -671,17 +671,8 @@ export default function KitchenDashboard() {
 
   // Main content area fills remaining vertical space below the header and
   // (when present) the board stats bar — both are fixed-height flex siblings.
-  const mainHeightClass =
-    viewMode === "board"
-      ? isFullscreen
-        ? "h-[calc(100vh-44px)] p-2"
-        : "h-[calc(100vh-55px-44px)] p-3"
-      : isFullscreen
-      ? "h-screen p-2"
-      : "h-[calc(100vh-55px)] p-3";
-
   return (
-    <div className="h-screen max-h-screen w-screen overflow-hidden flex flex-col bg-slate-900 text-slate-100 font-sans select-none relative">
+    <div className="kitchen-workspace h-dvh w-full overflow-hidden flex flex-col bg-[var(--ss-charcoal)] text-slate-100 font-sans relative">
       
       {/* ─────────────────────────────────────────
           FLOATING EXIT FULLSCREEN BUTTON (Top Right Corner)
@@ -690,7 +681,7 @@ export default function KitchenDashboard() {
         <button
           onClick={toggleFullscreen}
           title="Exit Fullscreen & Show Navbar"
-          className="fixed top-3 right-3 z-50 w-10 h-10 rounded-full bg-slate-950/85 hover:bg-slate-900 border-2 border-amber-500/80 text-amber-400 flex items-center justify-center shadow-xl backdrop-blur-sm transition-all hover:scale-110 active:scale-95"
+          className="fixed top-3 right-3 z-50 w-10 h-10 rounded-full bg-[var(--ss-charcoal)]/85 hover:bg-[var(--ss-charcoal-raised)] border-2 border-amber-500/80 text-amber-400 flex items-center justify-center shadow-xl backdrop-blur-sm transition-all hover:scale-110 active:scale-95"
         >
           <Minimize size={20} strokeWidth={2.5} />
         </button>
@@ -700,57 +691,57 @@ export default function KitchenDashboard() {
           TOP NAVBAR (Hidden in Fullscreen Mode)
       ───────────────────────────────────────── */}
       {!isFullscreen && (
-        <header className="h-[55px] flex-shrink-0 px-4 flex items-center justify-between border-b border-slate-800 bg-slate-950 text-white sticky top-0 z-50">
+        <header className="kitchen-header flex-shrink-0 px-3 sm:px-4 border-b border-[var(--ss-charcoal-border)] bg-[var(--ss-charcoal)] text-white">
           {/* Left: KDS Brand Title */}
-          <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-amber-500 text-slate-950 flex items-center justify-center font-black">
+          <div className="kitchen-brand flex min-w-0 items-center gap-2">
+            <div className="w-8 h-8 shrink-0 rounded-lg bg-[var(--ss-accent)] text-white flex items-center justify-center font-black">
               <ChefHat size={20} strokeWidth={2.5} />
             </div>
             <div>
-              <h1 className="text-sm sm:text-base font-black uppercase tracking-wider text-white leading-none">
-                KITCHEN DISPLAY SYSTEM
+              <h1 className="text-sm sm:text-lg font-semibold text-white leading-tight">
+                Kitchen display
               </h1>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest hidden sm:inline">
-                ENTERPRISE COMMAND CENTER
-              </span>
             </div>
           </div>
 
           {/* Center: View Switcher (Category Columns vs Order Tickets) & Live Status */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center p-1 rounded-lg bg-slate-900 border border-slate-800 text-xs font-bold">
+          <div className="kitchen-views flex items-center min-w-0 gap-2">
+            <div className="kitchen-view-tabs flex items-center p-1 rounded-lg bg-[var(--ss-charcoal-raised)] border border-[var(--ss-charcoal-border)] text-xs font-bold">
               <button
+                aria-pressed={viewMode === "board"}
                 onClick={() => setViewMode("board")}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded transition-all ${
+                className={`flex items-center gap-1.5 px-2 py-1 min-h-9 rounded-md transition-colors ${
                   viewMode === "board"
-                    ? "bg-amber-500 text-slate-950 font-black shadow-xs"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[var(--ss-accent)] text-white font-semibold"
+                    : "text-[var(--ss-on-dark)] hover:text-slate-200"
                 }`}
               >
                 <Kanban size={14} />
-                <span>KANBAN BOARD ({newColumnOrders.length + preparingColumnOrders.length})</span>
+                <span>Board ({newColumnOrders.length + preparingColumnOrders.length})</span>
               </button>
               <button
+                aria-pressed={viewMode === "summary"}
                 onClick={() => setViewMode("summary")}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded transition-all ${
+                className={`flex items-center gap-1.5 px-2 py-1 min-h-9 rounded-md transition-colors ${
                   viewMode === "summary"
-                    ? "bg-amber-500 text-slate-950 font-black shadow-xs"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[var(--ss-accent)] text-white font-semibold"
+                    : "text-[var(--ss-on-dark)] hover:text-slate-200"
                 }`}
               >
                 <Layers size={14} />
-                <span>CATEGORY DISPLAY ({aggregatedItems.length})</span>
+                <span>Items ({aggregatedItems.length})</span>
               </button>
               <button
+                aria-pressed={viewMode === "tickets"}
                 onClick={() => setViewMode("tickets")}
-                className={`flex items-center gap-1.5 px-3 py-1 rounded transition-all ${
+                className={`flex items-center gap-1.5 px-2 py-1 min-h-9 rounded-md transition-colors ${
                   viewMode === "tickets"
-                    ? "bg-amber-500 text-slate-950 font-black shadow-xs"
-                    : "text-slate-400 hover:text-slate-200"
+                    ? "bg-[var(--ss-accent)] text-white font-semibold"
+                    : "text-[var(--ss-on-dark)] hover:text-slate-200"
                 }`}
               >
                 <LayoutGrid size={14} />
-                <span>ORDER TICKETS ({orders.length})</span>
+                <span>Tickets ({orders.length})</span>
               </button>
             </div>
 
@@ -784,8 +775,8 @@ export default function KitchenDashboard() {
           </div>
 
           {/* Right: Dish Counter, Fullscreen & Controls */}
-          <div className="flex items-center gap-2">
-            <div className="hidden lg:flex items-center gap-1.5 px-3 py-1 rounded-md bg-slate-900 border border-slate-800 text-xs font-bold text-slate-300">
+          <div className="kitchen-tools flex items-center justify-end gap-1.5">
+            <div className="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-md bg-[var(--ss-charcoal-raised)] border border-[var(--ss-charcoal-border)] text-xs font-bold text-slate-300">
               <span>Total Qty:</span>
               <span className="text-amber-400 font-black text-sm">{totalAggregatedSum}</span>
             </div>
@@ -793,7 +784,7 @@ export default function KitchenDashboard() {
             <button
               onClick={toggleSound}
               title={soundEnabled ? "Mute alert chime" : "Enable alert chime"}
-              className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center bg-[var(--ss-charcoal-raised)] border border-[var(--ss-charcoal-border)] text-slate-300 hover:bg-[var(--ss-charcoal-border)] transition-colors"
             >
               {soundEnabled ? <Volume2 size={16} className="text-amber-400" /> : <VolumeX size={16} />}
             </button>
@@ -801,7 +792,7 @@ export default function KitchenDashboard() {
             <button
               onClick={toggleFullscreen}
               title="Enter Fullscreen Mode"
-              className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center bg-[var(--ss-charcoal-raised)] border border-[var(--ss-charcoal-border)] text-slate-300 hover:bg-[var(--ss-charcoal-border)] transition-colors"
             >
               <Maximize size={16} />
             </button>
@@ -809,7 +800,7 @@ export default function KitchenDashboard() {
             <button
               onClick={fetchAllKitchenData}
               title="Refresh Data"
-              className="w-8 h-8 rounded-lg flex items-center justify-center bg-slate-900 border border-slate-800 text-slate-300 hover:bg-slate-800 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center bg-[var(--ss-charcoal-raised)] border border-[var(--ss-charcoal-border)] text-slate-300 hover:bg-[var(--ss-charcoal-border)] transition-colors"
             >
               <RefreshCcw size={16} className={loading ? "animate-spin" : ""} />
             </button>
@@ -817,7 +808,7 @@ export default function KitchenDashboard() {
             <button
               onClick={handleLogout}
               title="Exit Kitchen"
-              className="w-8 h-8 rounded-lg flex items-center justify-center bg-rose-950/60 border border-rose-800/60 text-rose-400 hover:bg-rose-900/80 transition-colors"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-lg flex items-center justify-center bg-rose-950/60 border border-rose-800/60 text-rose-400 hover:bg-rose-900/80 transition-colors"
             >
               <LogOut size={16} />
             </button>
@@ -830,8 +821,8 @@ export default function KitchenDashboard() {
           including fullscreen, since that's when it matters most)
       ───────────────────────────────────────── */}
       {viewMode === "board" && (
-        <div className="h-11 flex-shrink-0 px-3 flex items-center gap-2 overflow-x-auto bg-slate-950 border-b border-slate-800">
-          <StatChip icon={<TrendingUp size={13} />} label="Today's Orders" value={kitchenStats.todayOrders} color="#38BDF8" />
+        <div className="h-11 flex-shrink-0 px-3 flex items-center gap-2 overflow-x-auto bg-[var(--ss-charcoal)] border-b border-[var(--ss-charcoal-border)]">
+          <StatChip icon={<TrendingUp size={13} />} label="Today's Orders" value={kitchenStats.todayOrders} color="var(--ss-emerald)" />
           <StatChip icon={<ChefHat size={13} />} label="Preparing" value={kitchenStats.preparing} color="#F59E0B" />
           <StatChip icon={<CheckCircle2 size={13} />} label="Ready" value={kitchenStats.ready} color="#10B981" />
           <StatChip icon={<Timer size={13} />} label="Avg Prep Time" value={`${kitchenStats.avgPrepMinutes}m`} color="#A78BFA" />
@@ -842,44 +833,44 @@ export default function KitchenDashboard() {
       {/* ─────────────────────────────────────────
           MAIN KDS DISPLAY AREA (Zero Page-Level Body Scroll)
       ───────────────────────────────────────── */}
-      <main className={`flex-1 ${mainHeightClass} overflow-hidden bg-slate-900`}>
+      <main className="kitchen-content flex-1 min-h-0 overflow-y-auto bg-[var(--ss-charcoal-raised)] p-3">
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-4 gap-3 h-full">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="bg-slate-950 border border-slate-800 rounded-xl p-4 animate-pulse h-full space-y-4">
-                <div className="h-8 bg-slate-800 rounded-md w-3/4" />
-                <div className="h-16 bg-slate-900 rounded-lg" />
-                <div className="h-16 bg-slate-900 rounded-lg" />
+              <div key={i} className="bg-[var(--ss-charcoal)] border border-[var(--ss-charcoal-border)] rounded-xl p-4 animate-pulse h-full space-y-4">
+                <div className="h-8 bg-[var(--ss-charcoal-border)] rounded-md w-3/4" />
+                <div className="h-16 bg-[var(--ss-charcoal-raised)] rounded-lg" />
+                <div className="h-16 bg-[var(--ss-charcoal-raised)] rounded-lg" />
               </div>
             ))}
           </div>
         ) : viewMode === "board" ? (
-          /* ── MODE: KANBAN BOARD (NEW → PREPARING → READY) ── */
+          /* ── MODE: Board (NEW → PREPARING → READY) ── */
           newColumnOrders.length === 0 && preparingColumnOrders.length === 0 && readyColumnTickets.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-slate-950 border border-slate-800 rounded-2xl">
+            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-[var(--ss-charcoal)] border border-[var(--ss-charcoal-border)] rounded-2xl">
               <div className="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mb-4">
                 <CheckCircle2 size={38} />
               </div>
               <h2 className="text-2xl font-black uppercase tracking-wider text-white mb-1">
-                Kitchen is all caught up!
+                No active orders
               </h2>
-              <p className="text-sm font-medium text-slate-400 max-w-sm">
+              <p className="text-sm font-medium text-[var(--ss-on-dark)] max-w-sm">
                 No active orders right now. New tickets will appear here the instant a customer orders.
               </p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-3 h-full overflow-x-auto snap-x snap-mandatory lg:overflow-visible">
+            <div className="kitchen-board grid grid-cols-1 lg:grid-cols-3 gap-3 lg:h-full">
               {[
-                { key: "NEW", title: "New", icon: <Clock size={14} />, orders: newColumnOrders, accent: "#38BDF8" },
+                { key: "NEW", title: "New", icon: <Clock size={14} />, orders: newColumnOrders, accent: "var(--ss-emerald)" },
                 { key: "PREPARING", title: "Preparing", icon: <Flame size={14} />, orders: preparingColumnOrders, accent: "#F59E0B" },
                 { key: "READY", title: "Ready", icon: <CheckCircle2 size={14} />, orders: readyColumnTickets.map((t) => t.order), accent: "#10B981" },
               ].map((col) => (
                 <div
                   key={col.key}
-                  className="flex flex-col min-w-[88vw] sm:min-w-[60vw] lg:min-w-0 snap-start bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden h-full"
+                  className="flex flex-col min-w-0 bg-[var(--ss-charcoal)] border border-[var(--ss-charcoal-border)] rounded-xl overflow-hidden lg:h-full"
                 >
                   <div
-                    className="flex items-center justify-between px-3 py-2.5 border-b border-slate-800 flex-shrink-0"
+                    className="flex items-center justify-between px-3 py-2.5 border-b border-[var(--ss-charcoal-border)] flex-shrink-0"
                     style={{ borderTop: `3px solid ${col.accent}` }}
                   >
                     <span className="flex items-center gap-1.5 text-xs font-black uppercase tracking-widest text-white">
@@ -888,15 +879,15 @@ export default function KitchenDashboard() {
                     </span>
                     <span
                       className="text-[10px] font-black px-2 py-0.5 rounded-full"
-                      style={{ background: `${col.accent}22`, color: col.accent }}
+                      style={{ background: `color-mix(in srgb, ${col.accent} 14%, transparent)`, color: col.accent }}
                     >
                       {col.orders.length}
                     </span>
                   </div>
-                  <div className="flex-1 overflow-y-auto p-2.5 space-y-2.5">
+                  <div className="min-h-0 flex-1 lg:overflow-y-auto p-2.5 space-y-2.5">
                     <AnimatePresence initial={false}>
                       {col.orders.length === 0 ? (
-                        <p className="text-center text-xs font-bold text-slate-600 uppercase tracking-wide py-8">
+                        <p className="text-center text-xs font-bold text-[var(--ss-on-dark)] uppercase tracking-wide py-8">
                           No tickets
                         </p>
                       ) : (
@@ -922,19 +913,19 @@ export default function KitchenDashboard() {
         ) : viewMode === "summary" ? (
           /* ── ENTERPRISE KDS DISPLAY MODE: CATEGORY COLUMNS ── */
           categoryGroups.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-slate-950 border border-slate-800 rounded-2xl">
+            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-[var(--ss-charcoal)] border border-[var(--ss-charcoal-border)] rounded-2xl">
               <div className="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mb-4">
                 <CheckCircle2 size={38} />
               </div>
               <h2 className="text-2xl font-black uppercase tracking-wider text-white mb-1">
-                ALL PREPARATION DISHES CLEAR!
+                No items to prepare
               </h2>
-              <p className="text-sm font-medium text-slate-400 max-w-sm">
+              <p className="text-sm font-medium text-[var(--ss-on-dark)] max-w-sm">
                 No active cooking items are pending right now. New customer orders will appear automatically by category.
               </p>
             </div>
           ) : (
-            <div className={`grid ${categoryGridClass} gap-3 h-full overflow-hidden`}>
+            <div className={`grid ${categoryGridClass} gap-3 lg:h-full`}>
               {categoryGroups.map((cat) => {
                 const theme = cat.theme;
                 return (
@@ -1014,9 +1005,9 @@ export default function KitchenDashboard() {
                                   <span
                                     className={`${qtyCls} tracking-tight font-black leading-none rounded-md flex-shrink-0`}
                                     style={{
-                                      color: "#B8860B",
-                                      background: "#FFF8EC",
-                                      border: "1.5px solid #E8D8B5",
+                                      color: "var(--ss-accent-dark)",
+                                      background: "var(--ss-surface)",
+                                      border: "1.5px solid var(--ss-border)",
                                     }}
                                   >
                                     ×{item.quantity}
@@ -1033,7 +1024,7 @@ export default function KitchenDashboard() {
                                       >
                                         <div className="flex items-center gap-1.5 min-w-0">
                                           <span className="font-bold text-slate-900">{tbl.tableDisplay}</span>
-                                          <span className="text-slate-500 font-normal text-[10px] sm:text-[11px]">
+                                          <span className="text-[var(--ss-on-dark)] font-normal text-[10px] sm:text-[11px]">
                                             ({tbl.timeStr})
                                           </span>
                                         </div>
@@ -1061,19 +1052,19 @@ export default function KitchenDashboard() {
         ) : (
           /* ── MODE 2: ORDER TICKETS VIEW ── */
           groupedTableCards.length === 0 ? (
-            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-slate-950 border border-slate-800 rounded-2xl">
+            <div className="h-full flex flex-col items-center justify-center text-center p-8 bg-[var(--ss-charcoal)] border border-[var(--ss-charcoal-border)] rounded-2xl">
               <div className="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mb-4">
                 <CheckCircle2 size={38} />
               </div>
               <h2 className="text-2xl font-black uppercase tracking-wider text-white mb-1">
                 NO PENDING ORDER TICKETS
               </h2>
-              <p className="text-sm font-medium text-slate-400 max-w-sm">
+              <p className="text-sm font-medium text-[var(--ss-on-dark)] max-w-sm">
                 All order tickets are completed.
               </p>
             </div>
           ) : (
-            <div className={`grid ${ticketGridClass} gap-3 h-full overflow-y-auto pr-1`}>
+            <div className={`grid ${ticketGridClass} gap-3 lg:h-full lg:overflow-y-auto pr-1`}>
               {groupedTableCards.map((tableCard) => {
                 const { tableId, tableCode, orders: tableOrders } = tableCard;
 
@@ -1090,7 +1081,7 @@ export default function KitchenDashboard() {
                           <span className="text-xl sm:text-2xl font-black uppercase tracking-wide text-slate-900">
                             TABLE {tableCode}
                           </span>
-                          <span className="text-xs font-extrabold text-[#B8860B] bg-[#FFF8EC] px-2.5 py-0.5 rounded-md border border-[#E8D8B5]">
+                          <span className="text-xs font-extrabold text-[var(--ss-accent-dark)] bg-[var(--ss-surface)] px-2.5 py-0.5 rounded-md border border-[var(--ss-border)]">
                             {tableOrders.length} Order{tableOrders.length > 1 ? "s" : ""}
                           </span>
                         </div>
@@ -1113,11 +1104,11 @@ export default function KitchenDashboard() {
                               {/* Sub-order Header */}
                               <div className="flex items-center justify-between pb-2 border-b border-slate-200">
                                 <div className="flex items-center gap-2">
-                                  <span className="text-xs font-black text-[#B8860B] bg-white px-2 py-0.5 rounded border border-[#E8D8B5]">
+                                  <span className="text-xs font-black text-[var(--ss-accent-dark)] bg-white px-2 py-0.5 rounded border border-[var(--ss-border)]">
                                     Order #{order.orderNumber}
                                   </span>
-                                  <span className="text-[11px] text-slate-500 font-bold flex items-center gap-1">
-                                    <Clock size={11} className="text-slate-400" />
+                                  <span className="text-[11px] text-[var(--ss-on-dark)] font-bold flex items-center gap-1">
+                                    <Clock size={11} className="text-[var(--ss-on-dark)]" />
                                     {timeStr}
                                   </span>
                                 </div>
@@ -1155,7 +1146,7 @@ export default function KitchenDashboard() {
 
                                       <span
                                         className="text-xs font-black px-1.5 py-0.5 rounded"
-                                        style={{ background: "#FFF8EC", color: "#B8860B", border: "1px solid #E8D8B5" }}
+                                        style={{ background: "var(--ss-surface)", color: "var(--ss-accent-dark)", border: "1px solid var(--ss-border)" }}
                                       >
                                         x{item.quantity}
                                       </span>
@@ -1189,7 +1180,7 @@ export default function KitchenDashboard() {
                                   onClick={() => handleUpdateOrderStatus(order.id, "SERVED")}
                                   disabled={updatingOrders.has(`${order.id}-SERVED`)}
                                   className="flex-1 py-1.5 text-[11px] font-black uppercase tracking-wider rounded-lg border transition-all flex items-center justify-center gap-1 text-white shadow-xs"
-                                  style={{ background: "#B8860B", borderColor: "#966C06" }}
+                                  style={{ background: "var(--ss-accent-dark)", borderColor: "#966C06" }}
                                 >
                                   <Check size={12} />
                                   {updatingOrders.has(`${order.id}-SERVED`) ? "Updating..." : "Served"}

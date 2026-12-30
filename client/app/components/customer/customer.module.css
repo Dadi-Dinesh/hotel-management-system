@@ -10,29 +10,29 @@
   outline-offset: 3px;
 }
 .main {
-  max-width: 1100px;
+  max-width: 1200px;
   margin: auto;
-  padding: 20px 16px calc(100px + env(safe-area-inset-bottom));
+  padding: var(--ss-space-6) var(--ss-page-gutter) calc(100px + env(safe-area-inset-bottom));
   width: 100%;
 }
 .toolbar {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--ss-space-3);
   flex-wrap: wrap;
   margin-bottom: 16px;
 }
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--ss-space-3);
 }
 .notice {
   padding: 14px 16px;
   border: 1px solid var(--ss-border);
   background: var(--ss-surface);
-  border-radius: 14px;
+  border-radius: var(--ss-radius-button);
   margin-bottom: 16px;
   font-size: 14px;
   line-height: 1.6;
@@ -49,18 +49,20 @@
 .card {
   background: var(--ss-surface);
   border: 1px solid var(--ss-border);
-  border-radius: 18px;
-  padding: 14px;
+  border-radius: var(--ss-radius-card);
+  padding: var(--ss-space-4);
+  box-shadow: var(--ss-shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ss-space-3);
   min-width: 0;
 }
 .cardTop {
   display: flex;
-  gap: 12px;
+  gap: var(--ss-space-3);
   align-items: flex-start;
 }
+.cardTop > :first-child { align-self: stretch; }
 .cardInfo {
   flex: 1;
   min-width: 0;
@@ -72,6 +74,7 @@
   font-size: 16px;
   line-height: 1.4;
   min-height: 44px;
+  letter-spacing: -.015em;
 }
 .meta {
   font-size: 12px;
@@ -79,8 +82,9 @@
   line-height: 1.5;
 }
 .price {
-  font-size: 16px;
+  font-size: 1.125rem;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 .cardBottom {
   display: flex;
@@ -112,13 +116,14 @@
   margin: auto;
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ss-space-3);
   align-items: center;
   width: 100%;
   min-height: 48px;
   padding: 12px 18px;
-  border-radius: 14px;
+  border-radius: var(--ss-radius-button);
   background: var(--ss-accent);
+  color: var(--ss-on-accent);
   font-weight: 700;
 }
 .dialog {
@@ -129,7 +134,7 @@
   max-height: 92dvh;
   display: flex;
   flex-direction: column;
-  border-radius: 20px 20px 0 0;
+  border-radius: var(--ss-radius-modal) var(--ss-radius-modal) 0 0;
   overflow-wrap: anywhere;
   min-height: 0;
 }
@@ -137,7 +142,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
+  gap: var(--ss-space-3);
   padding: 16px;
   border-bottom: 1px solid var(--ss-border);
 }
@@ -162,7 +167,7 @@
 .cartRow {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--ss-space-3);
   align-items: center;
   padding: 14px 0;
   border-bottom: 1px solid var(--ss-border);
@@ -188,7 +193,7 @@
   padding: 12px 18px;
   border-radius: 12px;
   background: var(--ss-accent);
-  color: var(--ss-primary);
+  color: var(--ss-on-accent);
   font-weight: 700;
 }
 .action:disabled {
@@ -198,7 +203,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(39, 24, 12, 0.5);
+  background: var(--ss-overlay);
   z-index: 60;
   display: flex;
   align-items: flex-end;
@@ -207,7 +212,7 @@
 .totals {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ss-space-3);
   padding: 12px 0;
   font-weight: 700;
 }
@@ -233,3 +238,31 @@
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+.bottomBar button:hover, .action:not(:disabled):hover { background: var(--ss-accent-dark); }
+
+.menuIntro {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: var(--ss-space-6) var(--ss-page-gutter) 0;
+}
+.menuIntro h2 { font-size: var(--ss-text-h2); font-weight: 650; letter-spacing: -.035em; }
+.menuIntro p { color: var(--ss-secondary); }
+.categoryRail {
+  display: flex;
+  gap: var(--ss-space-2);
+  overflow-x: auto;
+  padding: 4px 4px 8px;
+  margin-inline: -4px;
+}
+.description {
+  color: var(--ss-secondary);
+  font-size: var(--ss-text-small);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+.cardBottom { border-top: 1px solid var(--ss-border); padding-top: var(--ss-space-2); margin-top: auto; }
+.orderHeader { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ss-space-3); margin-bottom: var(--ss-space-4); }

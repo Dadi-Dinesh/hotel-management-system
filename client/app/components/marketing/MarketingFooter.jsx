@@ -1,6 +1,6 @@
-import Image from "next/image";
+import BrandMark from "../ui/BrandMark";
 import Link from "next/link";
-import { PLATFORM_NAME, PLATFORM_LOGO } from "../../lib/branding";
+import { PLATFORM_NAME } from "../../lib/branding";
 import { CONTACT_EMAIL } from "../../lib/marketing/publicContent";
 import styles from "./marketing.module.css";
 
@@ -38,13 +38,7 @@ export default function MarketingFooter() {
         <div className={styles.footerGrid}>
           <div>
             <Link href="/" className={styles.brand}>
-              <Image
-                src={PLATFORM_LOGO}
-                alt=""
-                width={34}
-                height={34}
-                className="rounded-lg object-contain shadow-xs flex-shrink-0"
-              />
+              <BrandMark />
               {PLATFORM_NAME}
             </Link>
             <p>

@@ -1,9 +1,10 @@
 const jwt = require("jsonwebtoken");
 const prisma = require("../config/db");
+const AppError = require("../utils/AppError");
 const { tokenMatches } = require("../utils/tokenUtils");
 
 function denied(message = "Scan this table's QR code again.", status = 403) {
-  return Object.assign(new Error(message), { status, statusCode: status });
+  return new AppError(message, status);
 }
 function secret() {
   if (!process.env.JWT_SECRET) throw denied("Customer access is not configured.", 503);
@@ -28,7 +29,7 @@ function issueCustomerAccess(table, session = null) {
 async function verifyCustomerAccess(token, sessionId, { allowClosed = false } = {}) {
   let claim;
   try { claim = jwt.verify(token, secret(), { audience: "servesync-customer", algorithms: ["HS256"] }); }
-  catch (error) { if (error.status === 503) throw error; throw denied(); }
+  catch (error) { if (error.statusCode === 503) throw error; throw denied(); }
   const table = await prisma.table.findUnique({ where: { id: claim.tableId } });
   const restaurant = table && await prisma.restaurant.findUnique({ where: { id: table.restaurantId } });
   if (!table?.isActive || !restaurant?.isActive || table.restaurantId !== claim.restaurantId ||

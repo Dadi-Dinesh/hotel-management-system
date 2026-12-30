@@ -10,7 +10,7 @@ const getApiBase = () => {
     typeof window !== "undefined" &&
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
   ) {
-    return "http://localhost:4000/api";
+    return `http://${window.location.hostname}:4000/api`;
   }
   return "https://hotel-management-system-k5zr.onrender.com/api";
 };
@@ -56,7 +56,7 @@ api.interceptors.response.use(
       console.warn("API Connection Error: Backend server unreachable at", API_BASE);
       notifyNetworkError();
     }
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 && error.config?.url !== "/auth/login") {
       if (typeof window !== "undefined") {
         const path = window.location.pathname;
         // Only redirect if on protected routes

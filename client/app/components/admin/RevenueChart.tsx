@@ -44,7 +44,7 @@ function CustomTooltip({ active, payload, label, metric }: any) {
   return (
     <div
       className="rounded-lg px-3 py-2 text-xs font-bold shadow-lg border"
-      style={{ background: "var(--color-brown-900)", color: "#FFFDF7", borderColor: "var(--color-brown-900)" }}
+      style={{ background: "var(--color-brown-900)", color: "var(--ss-bg)", borderColor: "var(--color-brown-900)" }}
     >
       <p className="opacity-70 mb-0.5">{label}</p>
       <p>

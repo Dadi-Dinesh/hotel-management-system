@@ -4,6 +4,7 @@
  * printer-agent connection state) — never a hardcoded "ok".
  */
 const prisma = require("../config/db");
+const logger = require("../utils/logger");
 const { getIO } = require("../socket");
 const printerService = require("../services/printer/printerService");
 
@@ -12,9 +13,33 @@ const startedAt = Date.now();
 async function checkDatabase() {
   const start = Date.now();
   try {
-    await prisma.$queryRaw`SELECT 1`;
+    // Resolve the exact Order relation on this connection's search path.
+    await prisma.$queryRaw`SELECT "idempotencyKey", "requestHash" FROM "Order" LIMIT 0`;
+    const [schema] = await prisma.$queryRaw`
+      SELECT EXISTS (
+        SELECT 1 FROM pg_index idx
+        JOIN pg_class name ON name.oid = idx.indexrelid
+        WHERE idx.indrelid = to_regclass('"Order"')
+          AND name.relname = 'Order_restaurantId_sessionId_idempotencyKey_key'
+          AND idx.indisunique AND idx.indisvalid AND idx.indisready
+          AND idx.indpred IS NULL AND idx.indexprs IS NULL
+          AND idx.indnkeyatts = 3
+          AND ARRAY(
+            SELECT attr.attname::text
+            FROM unnest(idx.indkey) WITH ORDINALITY AS index_key(attnum, pos)
+            JOIN pg_attribute attr ON attr.attrelid = idx.indrelid AND attr.attnum = index_key.attnum
+            WHERE index_key.pos <= idx.indnkeyatts
+            ORDER BY index_key.pos
+          ) = ARRAY['restaurantId', 'sessionId', 'idempotencyKey']
+      ) AS ready
+    `;
+    if (!schema?.ready) {
+      logger.error("Order idempotency index is missing or incompatible");
+      return { status: "down" };
+    }
     return { status: "up", latencyMs: Date.now() - start };
-  } catch {
+  } catch (error) {
+    logger.warn("Database readiness check failed", { code: error.code || error.errorCode, databaseCode: error.meta?.code });
     return { status: "down" };
   }
 }

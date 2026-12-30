@@ -549,7 +549,7 @@ export default function AdminTablesPage() {
                 : isBillRequested
                 ? { border: "rgba(217,140,0,0.4)", bg: "rgba(217,140,0,0.08)" }
                 : isOccupied
-                ? { border: "rgba(232,144,23,0.4)", bg: "var(--ss-accent-tint)" }
+                ? { border: "color-mix(in srgb, var(--ss-accent) 40%, transparent)", bg: "var(--ss-accent-tint)" }
                 : { border: "var(--ss-border)", bg: "var(--ss-surface)" };
 
               return (

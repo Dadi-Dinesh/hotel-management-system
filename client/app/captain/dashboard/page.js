@@ -124,7 +124,7 @@ export default function CaptainDashboard() {
       toast("⏸️ Kitchen Live Mode Turned OFF", {
         icon: "⚠️",
         id: "kitchen-live-toggle",
-        style: { background: "#FEF2F2", color: "#991B1B", border: "1px solid #FCA5A5" },
+        style: { background: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)", border: "1px solid #FCA5A5" },
       });
     }
   };
@@ -204,7 +204,7 @@ export default function CaptainDashboard() {
 
     // Join room function — safe to call on mount and on reconnect
     const joinRoom = () => {
-      console.log("[Captain Dashboard] Emitting join-waiter & join-captain to join room...");
+      console.log("[Table service] Emitting join-waiter & join-captain to join room...");
       const joinPayload = { restaurantId: getEffectiveRestaurantId(), token: getSocketStaffToken() };
       socket.emit("join-waiter", joinPayload);
       socket.emit("join-captain", joinPayload);
@@ -551,15 +551,14 @@ export default function CaptainDashboard() {
   return (
     <div className="min-h-screen flex flex-col" style={{ background: "var(--ss-bg)" }}>
       <header
-        className="sticky top-0 z-40 backdrop-blur-md border-b"
-        style={{ background: "rgba(255, 253, 248, 0.9)", borderColor: "var(--ss-border)" }}
+        className="workspace-topbar sticky top-0 z-40 border-b"
       >
         <div className="h-16 px-4 sm:px-5 flex items-center gap-3">
           <div className="min-w-0 flex-1">
-            <h1 className="text-base sm:text-lg font-bold truncate" style={{ fontFamily: "var(--font-heading)", color: "var(--ss-primary)" }}>
-              Captain Dashboard
+            <h1 className="text-base sm:text-xl font-semibold truncate" style={{ fontFamily: "var(--font-heading)", color: "var(--ss-primary)" }}>
+              Table service
             </h1>
-            <p className="ss-caption font-semibold truncate">Welcome, {user.name}</p>
+            <p className="ss-caption font-semibold truncate">{user.name}</p>
           </div>
 
           <div className="flex items-center gap-2 flex-shrink-0">
@@ -577,7 +576,7 @@ export default function CaptainDashboard() {
             <button
               onClick={() => setShowNotifications(!showNotifications)}
               aria-label="Notifications"
-              className="relative w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+              className="relative w-11 h-11 rounded-[var(--ss-radius-button)] flex items-center justify-center transition-colors"
               style={{ background: "var(--ss-bg)", color: "var(--ss-primary)" }}
             >
               <Bell size={18} />
@@ -598,7 +597,7 @@ export default function CaptainDashboard() {
                 fetchBillRequests();
               }}
               aria-label="Refresh"
-              className="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+              className="w-11 h-11 rounded-[var(--ss-radius-button)] flex items-center justify-center transition-colors"
               style={{ background: "var(--ss-bg)", color: "var(--ss-primary)" }}
             >
               <RefreshCcw size={16} />
@@ -607,7 +606,7 @@ export default function CaptainDashboard() {
             <button
               onClick={handleLogout}
               aria-label="Logout"
-              className="w-10 h-10 rounded-full flex items-center justify-center transition-colors"
+              className="w-11 h-11 rounded-[var(--ss-radius-button)] flex items-center justify-center transition-colors"
               style={{ background: "var(--ss-bg)", color: "var(--ss-danger)" }}
             >
               <LogOut size={16} />
@@ -616,7 +615,7 @@ export default function CaptainDashboard() {
         </div>
       </header>
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+      <main className="workspace-main flex-1 max-w-7xl mx-auto w-full px-[var(--ss-page-gutter)] py-6 sm:py-8">
         {/* Kitchen Live Mode Control & Printer Paper Format Setup Bar */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
           {/* Kitchen Live Mode Control Card */}
@@ -778,7 +777,7 @@ export default function CaptainDashboard() {
               const tone = isBillRequested
                 ? { border: "rgba(217,140,0,0.4)", bg: "rgba(217,140,0,0.08)" }
                 : isOccupied
-                ? { border: "rgba(232,144,23,0.4)", bg: "var(--ss-accent-tint)" }
+                ? { border: "color-mix(in srgb, var(--ss-accent) 40%, transparent)", bg: "var(--ss-accent-tint)" }
                 : { border: "var(--ss-border)", bg: "var(--ss-surface)" };
 
               return (
@@ -1017,7 +1016,7 @@ export default function CaptainDashboard() {
       {/* Notification Sidebar */}
       {showNotifications && (
         <div className="fixed inset-0 z-50 flex justify-end" onClick={() => setShowNotifications(false)}>
-          <div className="absolute inset-0" style={{ background: "rgba(59, 34, 10, 0.5)" }} />
+          <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 50%, transparent)" }} />
           <div
             className="relative w-full max-w-md h-full flex flex-col"
             style={{ background: "var(--ss-surface)" }}

@@ -91,7 +91,7 @@ export default function RestaurantsPage() {
                 aria-selected={active}
                 onClick={() => setFilter(f.key)}
                 className="px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap"
-                style={{ background: active ? "var(--ss-primary)" : "transparent", color: active ? "#FFFDF8" : "var(--ss-secondary)" }}
+                style={{ background: active ? "var(--ss-primary)" : "transparent", color: active ? "var(--ss-surface)" : "var(--ss-secondary)" }}
               >
                 {f.label} {!loading && <span className="tabular-nums opacity-80">({counts[f.key]})</span>}
               </button>

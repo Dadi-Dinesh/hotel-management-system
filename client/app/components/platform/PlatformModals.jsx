@@ -87,9 +87,9 @@ export function ApproveModal({ application, open, onClose, onApproved }) {
           </>
         ) : (
           <>
-            <div className="flex items-start gap-3 p-4 rounded-xl mb-4" style={{ background: "#ECFDF5", border: "1px solid #A7F3D0" }}>
+            <div className="flex items-start gap-3 p-4 rounded-xl mb-4" style={{ background: "var(--ss-success-tint)", border: "1px solid #A7F3D0" }}>
               <CheckCircle2 size={20} className="flex-shrink-0 mt-0.5" style={{ color: "var(--ss-success)" }} />
-              <p className="text-sm font-medium" style={{ color: "#065F46" }}>
+              <p className="text-sm font-medium" style={{ color: "var(--ss-success-ink)" }}>
                 Restaurant approved successfully. Credentials and QR package are ready to be sent.
               </p>
             </div>
@@ -270,7 +270,7 @@ export function CredentialsModal({ open, restaurant, tables = [], onClose, onIss
             Issue fresh temporary passwords for <strong>{restaurant.name}</strong>&apos;s Restaurant Admin, Captain and Kitchen logins, and deliver them through the
             configured channels.
           </p>
-          <div className="flex items-start gap-2.5 p-3 rounded-xl mb-5 text-sm" style={{ background: "#FFFBEB", border: "1px solid #FDE68A", color: "#92400E" }}>
+          <div className="flex items-start gap-2.5 p-3 rounded-xl mb-5 text-sm" style={{ background: "#FFFBEB", border: "1px solid #FDE68A", color: "var(--ss-warning-ink)" }}>
             <AlertTriangle size={16} className="flex-shrink-0 mt-0.5" />
             Any current passwords for these three logins stop working immediately. Staff accounts the restaurant invited itself are not affected.
           </div>
@@ -366,7 +366,7 @@ export function QrPackageModal({ open, restaurant, onClose, onGenerated }) {
       <p className="text-sm mb-3" style={{ color: "var(--ss-primary)" }}>
         Generates new secure QR codes for every table at <strong>{restaurant.name}</strong> and downloads the printable poster PDF.
       </p>
-      <div className="flex items-start gap-2.5 p-3 rounded-xl mb-5 text-sm" style={{ background: "#FFFBEB", border: "1px solid #FDE68A", color: "#92400E" }}>
+      <div className="flex items-start gap-2.5 p-3 rounded-xl mb-5 text-sm" style={{ background: "#FFFBEB", border: "1px solid #FDE68A", color: "var(--ss-warning-ink)" }}>
         <AlertTriangle size={16} className="flex-shrink-0 mt-0.5" />
         Previously printed QR codes for this restaurant will stop working.
       </div>

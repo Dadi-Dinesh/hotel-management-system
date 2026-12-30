@@ -1,4 +1,5 @@
 "use client";
+import { customerError } from "../../lib/customerError.mjs";
 import { customerJoinPayload } from "../../lib/customerAccess";
 
 import { useEffect, useState } from "react";
@@ -93,10 +94,7 @@ export default function TableLandingPage() {
       }
     } catch (error) {
       const msg =
-        error.response?.data?.message ||
-        (error.message === "Network Error" || error.code === "ECONNABORTED"
-          ? "Couldn't connect to the server. Please check your connection and try again."
-          : "Unable to load this table. Please try again.");
+        customerError(error, "Unable to load this table. Please try again.");
       setLoadError(msg);
       toast.error(msg, { id: "table-load-error" });
     } finally {
@@ -123,10 +121,7 @@ export default function TableLandingPage() {
       toast.success("Welcome! Browse our menu and order.", { id: "start-session-status" });
     } catch (error) {
       const msg =
-        error.response?.data?.message ||
-        (error.message === "Network Error" || error.code === "ECONNABORTED"
-          ? "Couldn't connect to the server. Please try again."
-          : "Failed to start session. Please try again.");
+        customerError(error, "Failed to start session. Please try again.");
       toast.error(msg, { id: "start-session-error" });
     } finally {
       setStarting(false);
@@ -179,7 +174,7 @@ export default function TableLandingPage() {
               >
                 <div
                   className="absolute inset-2 rounded-full"
-                  style={{ border: "2px dashed rgba(232, 144, 23, 0.35)" }}
+                  style={{ border: "2px dashed color-mix(in srgb, var(--ss-accent) 35%, transparent)" }}
                 />
                 <UtensilsCrossed
                   size={30}

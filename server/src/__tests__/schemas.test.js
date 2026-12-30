@@ -20,6 +20,11 @@ describe("loginSchema", () => {
     assert.equal(result.success, false);
   });
 
+  test("trims copied email addresses without modifying the password", () => {
+    const result = loginSchema.parse({ email: " captain@example.com ", password: " secret " });
+    assert.deepEqual(result, { email: "captain@example.com", password: " secret " });
+  });
+
   test("rejects an empty password", () => {
     const result = loginSchema.safeParse({ email: "a@b.com", password: "" });
     assert.equal(result.success, false);

@@ -81,10 +81,10 @@ export default function PrinterAdminPage() {
 
   const statusStyle =
     status === "CONNECTED"
-      ? { bg: "rgba(27,138,90,0.1)", color: "var(--color-success, #1B8A5A)", dot: "var(--color-success, #1B8A5A)", label: "🟢 Connected" }
+      ? { bg: "rgba(27,138,90,0.1)", color: "var(--color-success, var(--ss-success-ink))", dot: "var(--color-success, var(--ss-success-ink))", label: "🟢 Connected" }
       : status === "CONNECTING"
       ? { bg: "rgba(214,140,20,0.1)", color: "#B45309", dot: "#F59E0B", label: "🟡 Reconnecting..." }
-      : { bg: "rgba(214,69,69,0.1)", color: "#DC2626", dot: "#EF4444", label: "🔴 Disconnected" };
+      : { bg: "rgba(214,69,69,0.1)", color: "var(--ss-danger)", dot: "#EF4444", label: "🔴 Disconnected" };
 
   return (
     <div className="min-h-screen" style={{ background: "var(--color-surface)" }}>
@@ -237,7 +237,7 @@ export default function PrinterAdminPage() {
           />
           <MetricRow label="Baud Rate" value={`${baudRate} bps`} mono />
           <MetricRow label="Queue Length" value={`${queueMetrics?.waitingJobs || 0} Pending Jobs`} valueColor="var(--color-orange-600)" />
-          <MetricRow label="Total Printed" value={`${stats?.totalPrinted || 0} Receipts`} valueColor="var(--color-success, #1B8A5A)" />
+          <MetricRow label="Total Printed" value={`${stats?.totalPrinted || 0} Receipts`} valueColor="var(--color-success, var(--ss-success-ink))" />
 
           {lastPrinted && (
             <div className="flex items-center justify-between p-2 rounded-lg" style={{ background: "var(--color-cream-100)" }}>
@@ -247,7 +247,7 @@ export default function PrinterAdminPage() {
           )}
 
           {lastConnected && (
-            <div className="p-2 rounded-lg text-[11px] font-medium" style={{ background: "rgba(27,138,90,0.08)", color: "var(--color-success, #1B8A5A)" }}>
+            <div className="p-2 rounded-lg text-[11px] font-medium" style={{ background: "rgba(27,138,90,0.08)", color: "var(--color-success, var(--ss-success-ink))" }}>
               Last connected: {new Date(lastConnected).toLocaleTimeString("en-IN")}
             </div>
           )}
@@ -291,7 +291,7 @@ export default function PrinterAdminPage() {
               style={{ borderColor: "var(--color-border-light)", background: "var(--color-cream-50, #fff)" }}
             >
               <span className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: "var(--color-cream-200)" }}>
-                <Receipt size={18} style={{ color: "var(--color-success, #1B8A5A)" }} />
+                <Receipt size={18} style={{ color: "var(--color-success, var(--ss-success-ink))" }} />
               </span>
               <span className="font-bold text-xs uppercase tracking-wider" style={{ color: "var(--color-brown-900)" }}>Print Bill</span>
               <span className="text-[10px]" style={{ color: "var(--color-text-muted)" }}>POST /api/printer/bill</span>
@@ -304,7 +304,7 @@ export default function PrinterAdminPage() {
               style={{ borderColor: "var(--color-border-light)", background: "var(--color-cream-50, #fff)" }}
             >
               <span className="w-10 h-10 rounded-full flex items-center justify-center" style={{ background: "var(--color-cream-200)" }}>
-                <Utensils size={18} style={{ color: "#1D4ED8" }} />
+                <Utensils size={18} style={{ color: "var(--ss-accent-dark)" }} />
               </span>
               <span className="font-bold text-xs uppercase tracking-wider" style={{ color: "var(--color-brown-900)" }}>Print KOT</span>
               <span className="text-[10px]" style={{ color: "var(--color-text-muted)" }}>POST /api/printer/kot</span>

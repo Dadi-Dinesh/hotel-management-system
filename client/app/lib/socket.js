@@ -12,7 +12,7 @@ import { io } from "socket.io-client";
 /**
  * Get production backend Socket.IO URL.
  * Prefers NEXT_PUBLIC_SOCKET_URL env var, defaults to production Render URL,
- * and uses http://localhost:4000 only when running locally on localhost.
+ * and uses the current loopback hostname when running locally.
  */
 const getSocketUrl = () => {
   if (process.env.NEXT_PUBLIC_SOCKET_URL) {
@@ -22,7 +22,7 @@ const getSocketUrl = () => {
     typeof window !== "undefined" &&
     (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1")
   ) {
-    return "http://localhost:4000";
+    return `http://${window.location.hostname}:4000`;
   }
   return "https://hotel-management-system-k5zr.onrender.com";
 };

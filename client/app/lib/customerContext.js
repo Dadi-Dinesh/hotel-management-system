@@ -14,7 +14,7 @@ export function customerPaths(slug, code) {
 }
 // Resolve the table with its existing QR check before trusting a stored session ID.
 // This is client context validation, not a substitute for server authorization.
-export async function loadCustomerContext(slug, code) {
+export async function loadCustomerContext(slug, code, onRestaurant) {
   const context = customerPaths(slug, code);
   const tokenKey = slug
     ? `qr-token-${slug}-${context.tableCode}`
@@ -23,13 +23,15 @@ export async function loadCustomerContext(slug, code) {
   const tablePath = slug
     ? `/restaurants/${encodeURIComponent(slug)}/tables/${encodeURIComponent(context.tableCode)}`
     : `/tables/${encodeURIComponent(context.tableCode)}`;
-  const [profile, tableResponse] = await Promise.all([
+  const [restaurant, tableResponse] = await Promise.all([
     api.get(`/restaurants/${encodeURIComponent(context.restaurantSlug)}`, {
       timeout: 12000,
+    }).then(({ data }) => {
+      onRestaurant?.(data.data);
+      return data.data;
     }),
     api.get(tablePath, { params: token ? { token } : {}, timeout: 12000 }),
   ]);
-  const restaurant = profile.data.data;
   const table = tableResponse.data.data;
   if (table.restaurantId !== restaurant.id || table.code !== context.tableCode)
     throw new Error(

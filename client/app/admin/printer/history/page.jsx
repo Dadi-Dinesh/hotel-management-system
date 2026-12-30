@@ -11,10 +11,10 @@ import { usePrinterSettings } from "../../../lib/printer/usePrinterSettings";
 import toast from "react-hot-toast";
 
 const STATUS_STYLES = {
-  PENDING: { bg: "#EFF6FF", color: "#1D4ED8", icon: Clock, label: "Pending" },
+  PENDING: { bg: "var(--ss-accent-tint)", color: "var(--ss-accent-dark)", icon: Clock, label: "Pending" },
   PRINTING: { bg: "#FFFBEB", color: "#B45309", icon: Loader2, label: "Printing" },
-  COMPLETED: { bg: "#ECFDF5", color: "#065F46", icon: CheckCircle2, label: "Completed" },
-  FAILED: { bg: "#FEF2F2", color: "#991B1B", icon: XCircle, label: "Failed" },
+  COMPLETED: { bg: "var(--ss-success-tint)", color: "var(--ss-success-ink)", icon: CheckCircle2, label: "Completed" },
+  FAILED: { bg: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)", icon: XCircle, label: "Failed" },
 };
 
 const FILTERS = [
@@ -122,7 +122,7 @@ export default function PrintHistoryPage() {
                         {job.adapter} · {new Date(job.createdAt).toLocaleString()}
                       </p>
                       {job.errorMessage && job.status === "FAILED" && (
-                        <p className="text-[10px] truncate" style={{ color: "#DC2626" }}>{job.errorMessage}</p>
+                        <p className="text-[10px] truncate" style={{ color: "var(--ss-danger)" }}>{job.errorMessage}</p>
                       )}
                     </div>
                   </div>

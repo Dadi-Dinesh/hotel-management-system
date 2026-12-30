@@ -19,8 +19,8 @@ import {
 
 const STATUS_STYLES = {
   PENDING: { label: "Pending", color: "#B45309", bg: "#FEF3C7" },
-  APPROVED: { label: "Approved", color: "#065F46", bg: "#ECFDF5" },
-  REJECTED: { label: "Rejected", color: "#991B1B", bg: "#FEF2F2" },
+  APPROVED: { label: "Approved", color: "var(--ss-success-ink)", bg: "var(--ss-success-tint)" },
+  REJECTED: { label: "Rejected", color: "var(--ss-danger-ink)", bg: "var(--ss-danger-tint)" },
 };
 
 function timeAgo(iso) {

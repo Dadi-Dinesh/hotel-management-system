@@ -1,7 +1,7 @@
-import Image from "next/image";
+import BrandMark from "../components/ui/BrandMark";
 import Link from "next/link";
 import { Store, Users, ChefHat, ArrowRight } from "lucide-react";
-import { PLATFORM_NAME, PLATFORM_LOGO } from "../lib/branding";
+import { PLATFORM_NAME } from "../lib/branding";
 
 export const metadata = {
   title: "Login | ServeSync",
@@ -38,22 +38,13 @@ export default function LoginSelectionPage() {
     <div className="min-h-screen flex items-center justify-center px-6 py-16" style={{ background: "var(--ss-bg)" }}>
       <div className="w-full max-w-3xl">
         <div className="text-center mb-10">
-          <div className="w-16 h-16 rounded-2xl mx-auto mb-5 overflow-hidden shadow-md flex items-center justify-center bg-[#FFFDF8] border border-amber-900/15 p-1">
-            <Image
-              src={PLATFORM_LOGO}
-              alt={`${PLATFORM_NAME} Logo`}
-              width={64}
-              height={64}
-              className="w-full h-full object-contain"
-              priority
-            />
-          </div>
+          <BrandMark className="mx-auto mb-4" />
           <p className="ss-caption font-bold mb-2" style={{ color: "var(--ss-accent-dark)" }}>
             {PLATFORM_NAME}
           </p>
           <h1 className="ss-h1 mb-2">Choose how you want to sign in</h1>
           <p className="ss-body" style={{ color: "var(--ss-secondary)" }}>
-            Pick your workspace — each one only shows your own restaurant.
+            Choose a workspace to continue.
           </p>
         </div>
 

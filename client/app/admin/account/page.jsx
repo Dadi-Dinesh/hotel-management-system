@@ -86,8 +86,8 @@ export default function AccountPage() {
               <span
                 className="inline-flex items-center gap-1 mt-1 text-[10px] font-black uppercase tracking-wider px-2 py-1 rounded-full"
                 style={{
-                  background: trialExpired ? "#FEF2F2" : "#ECFDF5",
-                  color: trialExpired ? "#991B1B" : "#065F46",
+                  background: trialExpired ? "var(--ss-danger-tint)" : "var(--ss-success-tint)",
+                  color: trialExpired ? "var(--ss-danger-ink)" : "var(--ss-success-ink)",
                 }}
               >
                 <CheckCircle2 size={11} /> {restaurant.subscriptionStatus}
@@ -101,12 +101,12 @@ export default function AccountPage() {
 
         {/* Trial Status */}
         {isTrialing && (
-          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="rounded-2xl p-5 border" style={{ borderColor: trialExpired ? "#FCA5A5" : "var(--color-border-light)", background: trialExpired ? "#FEF2F2" : "var(--color-surface)" }}>
-            <h2 className="text-sm font-black uppercase tracking-wide mb-3 flex items-center gap-2" style={{ color: trialExpired ? "#991B1B" : "var(--color-brown-900)" }}>
-              <Clock size={16} style={{ color: trialExpired ? "#DC2626" : "var(--color-orange-500)" }} /> Trial Status
+          <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="rounded-2xl p-5 border" style={{ borderColor: trialExpired ? "#FCA5A5" : "var(--color-border-light)", background: trialExpired ? "var(--ss-danger-tint)" : "var(--color-surface)" }}>
+            <h2 className="text-sm font-black uppercase tracking-wide mb-3 flex items-center gap-2" style={{ color: trialExpired ? "var(--ss-danger-ink)" : "var(--color-brown-900)" }}>
+              <Clock size={16} style={{ color: trialExpired ? "var(--ss-danger)" : "var(--color-orange-500)" }} /> Trial Status
             </h2>
             {restaurant.trialEndsAt ? (
-              <p className="text-sm font-semibold" style={{ color: trialExpired ? "#991B1B" : "var(--color-text-secondary)" }}>
+              <p className="text-sm font-semibold" style={{ color: trialExpired ? "var(--ss-danger-ink)" : "var(--color-text-secondary)" }}>
                 {trialExpired
                   ? `Your free trial ended on ${new Date(restaurant.trialEndsAt).toLocaleDateString("en-IN")}. Choose a plan to keep going without interruption.`
                   : `${trialDays} day${trialDays === 1 ? "" : "s"} remaining — trial ends ${new Date(restaurant.trialEndsAt).toLocaleDateString("en-IN")}.`}

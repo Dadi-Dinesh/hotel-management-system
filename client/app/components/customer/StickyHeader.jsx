@@ -24,18 +24,14 @@ export default function StickyHeader({
 
   return (
     <header
-      className="sticky top-0 z-40 backdrop-blur-md border-b"
-      style={{
-        borderColor: "var(--ss-border)",
-        background: "rgba(255, 253, 248, 0.9)",
-      }}
+      className="workspace-topbar sticky top-0 z-40 border-b"
     >
-      <div className="max-w-5xl mx-auto px-3 sm:px-4 min-h-16 py-2 flex items-center gap-2 sm:gap-3">
+      <div className="max-w-[1200px] mx-auto px-[var(--ss-page-gutter)] min-h-16 py-2 flex items-center gap-2 sm:gap-3">
         {backHref && (
           <Link
             href={backHref}
             aria-label="Go back"
-            className="ss-link-hover w-11 h-11 flex items-center justify-center rounded-full flex-shrink-0"
+            className="ss-link-hover w-11 h-11 flex items-center justify-center rounded-[var(--ss-radius-button)] flex-shrink-0"
             style={{ color: "var(--ss-primary)" }}
           >
             <ArrowLeft size={18} />
@@ -83,7 +79,7 @@ export default function StickyHeader({
             type="button"
             onClick={onSearchClick}
             aria-label="Search menu"
-            className="w-11 h-11 flex items-center justify-center rounded-full flex-shrink-0 transition-colors"
+            className="w-11 h-11 flex items-center justify-center rounded-[var(--ss-radius-button)] flex-shrink-0 transition-colors"
             style={{ background: "var(--ss-bg)", color: "var(--ss-primary)" }}
           >
             <Search size={17} />
@@ -99,7 +95,7 @@ export default function StickyHeader({
                 ? `Open cart, ${cartLabel || `${cartCount} items`}`
                 : "Open cart"
             }
-            className="ss-btn relative flex items-center gap-1.5 px-3 h-11 rounded-full flex-shrink-0"
+            className="ss-btn relative flex items-center gap-1.5 px-3 h-11 rounded-[var(--ss-radius-button)] flex-shrink-0"
             data-variant={hasCartContent ? "primary" : "secondary"}
             style={{
               background: hasCartContent ? "var(--ss-accent)" : "var(--ss-bg)",

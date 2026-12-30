@@ -10,8 +10,8 @@ import toast from "react-hot-toast";
 
 const STATUS_META = {
   PENDING: { icon: Clock, label: "Under Review", color: "#B45309", bg: "#FEF3C7" },
-  APPROVED: { icon: CheckCircle2, label: "Approved", color: "#065F46", bg: "#ECFDF5" },
-  REJECTED: { icon: XCircle, label: "Not Approved", color: "#991B1B", bg: "#FEF2F2" },
+  APPROVED: { icon: CheckCircle2, label: "Approved", color: "var(--ss-success-ink)", bg: "var(--ss-success-tint)" },
+  REJECTED: { icon: XCircle, label: "Not Approved", color: "var(--ss-danger-ink)", bg: "var(--ss-danger-tint)" },
 };
 
 export default function ApplicationStatusPage() {
@@ -49,7 +49,7 @@ export default function ApplicationStatusPage() {
   const StatusIcon = meta?.icon;
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-16" style={{ background: "var(--color-surface, #FFFDF7)" }}>
+    <div className="min-h-screen flex items-center justify-center px-6 py-16" style={{ background: "var(--color-surface, var(--ss-bg))" }}>
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <p className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: "var(--color-text-muted)" }}>

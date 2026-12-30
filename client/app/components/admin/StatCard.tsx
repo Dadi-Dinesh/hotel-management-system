@@ -54,7 +54,7 @@ export default function StatCard({
 
   return (
     <motion.div
-      whileHover={shouldReduceMotion ? undefined : { y: -3 }}
+      whileHover={shouldReduceMotion ? undefined : { y: -1 }}
       transition={{ duration: 0.2 }}
       className="rounded-[var(--ss-radius-card)] p-4 flex flex-col gap-2.5 h-full"
       style={{
@@ -66,7 +66,7 @@ export default function StatCard({
       <div className="flex items-center justify-between">
         <span
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: `${accent}1A`, color: accent }}
+          style={{ background: `color-mix(in srgb, ${accent} 12%, transparent)`, color: accent }}
         >
           {icon}
         </span>
@@ -79,7 +79,7 @@ export default function StatCard({
       </div>
       <div>
         <p
-          className="text-xl font-bold tabular-nums"
+          className="text-2xl font-semibold tabular-nums"
           style={{ fontFamily: "var(--font-heading)", color: "var(--ss-primary)" }}
         >
           {prefix}

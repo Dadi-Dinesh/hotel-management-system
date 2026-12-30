@@ -48,7 +48,7 @@ export default function QuantitySelector({
 
   return (
     <div
-      className="inline-flex items-center rounded-full overflow-hidden flex-shrink-0"
+      className="inline-flex items-center quantity-stepper rounded-[var(--ss-radius-button)] flex-shrink-0"
       style={{
         border: "1px solid var(--ss-border)",
         background: "var(--ss-surface)",
@@ -60,10 +60,6 @@ export default function QuantitySelector({
         aria-label={`Decrease quantity for ${itemName}`}
         className={`${s.btn} flex items-center justify-center transition-colors`}
         style={{ color: "var(--ss-primary)" }}
-        onMouseEnter={(e) =>
-          (e.currentTarget.style.background = "var(--ss-bg)")
-        }
-        onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
       >
         <Minus size={s.icon} />
       </button>
@@ -91,10 +87,6 @@ export default function QuantitySelector({
         aria-label={`Increase quantity for ${itemName}`}
         className={`${s.btn} flex items-center justify-center transition-colors`}
         style={{ color: "var(--ss-primary)" }}
-        onMouseEnter={(e) =>
-          (e.currentTarget.style.background = "var(--ss-bg)")
-        }
-        onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
       >
         <Plus size={s.icon} />
       </button>

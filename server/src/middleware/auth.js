@@ -33,7 +33,14 @@ const authenticate = async (req, res, next) => {
 
     // A suspended tenant's staff lose access immediately, not just at next
     // login. Platform Owners (restaurantId null) are never affected.
-    if (user.restaurantId && user.restaurant && !user.restaurant.isActive) {
+    if (!user.restaurantId && user.role !== "ADMIN") {
+      return res.status(403).json({
+        success: false,
+        message: "This staff account is not assigned to a restaurant. Contact your administrator.",
+      });
+    }
+
+    if (user.restaurantId && !user.restaurant?.isActive) {
       return res.status(403).json({
         success: false,
         message: "This restaurant account is suspended. Please contact ServeSync support.",
@@ -50,10 +57,13 @@ const authenticate = async (req, res, next) => {
         message: "Token expired. Please login again.",
       });
     }
-    return res.status(401).json({
-      success: false,
-      message: "Invalid token.",
-    });
+    if (error.name === "JsonWebTokenError" || error.name === "NotBeforeError") {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid token.",
+      });
+    }
+    return next(error);
   }
 };
 

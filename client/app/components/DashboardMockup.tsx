@@ -6,9 +6,9 @@ import { TrendingUp } from "lucide-react";
 
 // Purely decorative preview data — no live API calls, no real restaurant data.
 const DEMO_ORDERS = [
-  { table: "T04", status: "Preparing", color: "#E8891C" },
+  { table: "T04", status: "Preparing", color: "var(--ss-accent)" },
   { table: "T09", status: "Served", color: "#2E7D32" },
-  { table: "T02", status: "New", color: "#C62828" },
+  { table: "T02", status: "New", color: "var(--ss-danger)" },
 ];
 
 const DEMO_BARS = [42, 68, 54, 90, 74, 58, 82];
@@ -48,10 +48,10 @@ export default function DashboardMockup() {
       className="w-full max-w-md mx-auto rounded-2xl overflow-hidden border"
       style={{
         borderColor: "var(--color-border-light)",
-        background: "rgba(255, 253, 247, 0.72)",
+        background: "color-mix(in srgb, var(--ss-surface) 72%, transparent)",
         backdropFilter: "blur(18px)",
         WebkitBackdropFilter: "blur(18px)",
-        boxShadow: "0 24px 60px -20px rgba(61, 39, 16, 0.35)",
+        boxShadow: "0 24px 60px -20px color-mix(in srgb, var(--ss-primary) 35%, transparent)",
       }}
     >
       {/* Title bar */}
@@ -87,7 +87,7 @@ export default function DashboardMockup() {
             <div
               className="rounded-xl p-4 flex items-center justify-between"
               style={{
-                background: "linear-gradient(135deg, var(--color-brown-900) 0%, #5C3D1A 100%)",
+                background: "linear-gradient(135deg, var(--color-brown-900) 0%, var(--ss-secondary) 100%)",
               }}
             >
               <div>

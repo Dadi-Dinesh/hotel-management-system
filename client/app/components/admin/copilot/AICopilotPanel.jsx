@@ -31,22 +31,22 @@ export default function AICopilotPanel() {
     if (!data) return [];
     const { daily } = data;
     return [
-      { key: "busy", icon: <Clock size={16} />, title: "Busy Hour Today", accent: "#7C3AED", ...daily.busyHour },
+      { key: "busy", icon: <Clock size={16} />, title: "Busy Hour Today", accent: "var(--ss-accent)", ...daily.busyHour },
       { key: "revenue", icon: <IndianRupee size={16} />, title: "Revenue vs Yesterday", accent: "#16A34A", hasData: daily.revenueComparison.hasData, text: daily.revenueComparison.text },
-      { key: "best", icon: <Trophy size={16} />, title: "Best Seller Today", accent: "#E8891C", hasData: daily.bestSellerToday.hasData, text: daily.bestSellerToday.text },
-      { key: "slow", icon: <TrendingDown size={16} />, title: "Slow Seller Today", accent: "#DC2626", hasData: daily.slowSellerToday.hasData, text: daily.slowSellerToday.text },
+      { key: "best", icon: <Trophy size={16} />, title: "Best Seller Today", accent: "var(--ss-accent)", hasData: daily.bestSellerToday.hasData, text: daily.bestSellerToday.text },
+      { key: "slow", icon: <TrendingDown size={16} />, title: "Slow Seller Today", accent: "var(--ss-danger)", hasData: daily.slowSellerToday.hasData, text: daily.slowSellerToday.text },
       { key: "kitchen", icon: <ChefHat size={16} />, title: "Kitchen Alert", accent: "#D97706", hasData: daily.kitchenAlert.hasData, text: daily.kitchenAlert.text },
-      { key: "feedback", icon: <Star size={16} />, title: "Feedback Summary", accent: "#0284C7", hasData: daily.feedbackSummary.hasData, text: daily.feedbackSummary.text },
+      { key: "feedback", icon: <Star size={16} />, title: "Feedback Summary", accent: "var(--ss-accent-dark)", hasData: daily.feedbackSummary.hasData, text: daily.feedbackSummary.text },
     ];
   }, [data]);
 
   return (
     <section className="mb-10">
       <div className="flex items-center gap-2.5 mb-1">
-        <span className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: "linear-gradient(135deg, #E8891C, #7C3AED)" }}>
+        <span className="w-8 h-8 rounded-xl flex items-center justify-center" style={{ background: "var(--ss-accent)" }}>
           <Sparkles size={16} color="white" />
         </span>
-        <h2 className="text-xl font-black uppercase tracking-widest" style={{ fontFamily: "var(--font-heading)", color: "var(--color-brown-900)" }}>
+        <h2 className="ss-h3" style={{ fontFamily: "var(--font-heading)", color: "var(--color-brown-900)" }}>
           ServeSync AI Copilot
         </h2>
       </div>
@@ -55,13 +55,13 @@ export default function AICopilotPanel() {
       </p>
 
       {error && (
-        <div className="mb-4 p-3 rounded-xl text-xs font-semibold" style={{ background: "#FEF2F2", color: "#991B1B" }}>{error}</div>
+        <div className="mb-4 p-3 rounded-xl text-xs font-semibold" style={{ background: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)" }}>{error}</div>
       )}
 
       {/* Daily insight cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-6">
         {loading || dailyCards.length === 0
-          ? Array.from({ length: 6 }).map((_, i) => <CopilotCard key={i} icon={<Sparkles size={16} />} title="Loading" loading accent="#E8891C" />)
+          ? Array.from({ length: 6 }).map((_, i) => <CopilotCard key={i} icon={<Sparkles size={16} />} title="Loading" loading accent="var(--ss-accent)" />)
           : dailyCards.map((c) => <CopilotCard key={c.key} icon={c.icon} title={c.title} text={c.text} accent={c.accent} hasData={c.hasData} />)}
       </div>
 
@@ -194,7 +194,7 @@ function FeedbackInsightsCard({ feedback, loading }) {
             <p className="font-bold uppercase tracking-wide mb-1" style={{ color: "var(--color-text-secondary)" }}>Common Compliments</p>
             <div className="flex flex-wrap gap-1.5">
               {feedback.compliments.map((c) => (
-                <span key={c.word} className="px-2 py-1 rounded-full font-semibold" style={{ background: "#ECFDF5", color: "#065F46" }}>{c.word}</span>
+                <span key={c.word} className="px-2 py-1 rounded-full font-semibold" style={{ background: "var(--ss-success-tint)", color: "var(--ss-success-ink)" }}>{c.word}</span>
               ))}
             </div>
           </div>
@@ -204,7 +204,7 @@ function FeedbackInsightsCard({ feedback, loading }) {
             <p className="font-bold uppercase tracking-wide mb-1" style={{ color: "var(--color-text-secondary)" }}>Common Complaints</p>
             <div className="flex flex-wrap gap-1.5">
               {feedback.complaints.map((c) => (
-                <span key={c.word} className="px-2 py-1 rounded-full font-semibold" style={{ background: "#FEF2F2", color: "#991B1B" }}>{c.word}</span>
+                <span key={c.word} className="px-2 py-1 rounded-full font-semibold" style={{ background: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)" }}>{c.word}</span>
               ))}
             </div>
           </div>
@@ -264,9 +264,9 @@ function TableUtilizationCard({ tables, loading }) {
 
 function Stat({ label, value, warn }) {
   return (
-    <div className="p-2.5 rounded-lg" style={{ background: warn ? "#FEF2F2" : "var(--color-cream-100)" }}>
+    <div className="p-2.5 rounded-lg" style={{ background: warn ? "var(--ss-danger-tint)" : "var(--color-cream-100)" }}>
       <p className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>{label}</p>
-      <p className="text-xs font-bold" style={{ color: warn ? "#991B1B" : "var(--color-brown-900)" }}>{value}</p>
+      <p className="text-xs font-bold" style={{ color: warn ? "var(--ss-danger-ink)" : "var(--color-brown-900)" }}>{value}</p>
     </div>
   );
 }

@@ -3,7 +3,7 @@ const bcrypt = require("bcryptjs");
 const prisma = require("../config/db");
 
 /**
- * Login — Captain or Admin
+ * Login — restaurant staff or platform admin
  * POST /api/auth/login
  */
 const login = async (req, res, next) => {
@@ -34,6 +34,13 @@ const login = async (req, res, next) => {
       return res.status(401).json({
         success: false,
         message: "Invalid email or password.",
+      });
+    }
+
+    if (!user.restaurantId && user.role !== "ADMIN") {
+      return res.status(403).json({
+        success: false,
+        message: "This staff account is not assigned to a restaurant. Contact your administrator.",
       });
     }
 

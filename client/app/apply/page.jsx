@@ -209,7 +209,7 @@ export default function ApplyPage() {
   const fireConfetti = async () => {
     try {
       const { default: confetti } = await import("canvas-confetti");
-      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ["#E8891C", "#3D2710", "#0EA5E9"] });
+      confetti({ particleCount: 120, spread: 80, origin: { y: 0.6 }, colors: ["var(--ss-accent)", "var(--ss-primary)", "#0EA5E9"] });
     } catch (e) {}
   };
 
@@ -260,7 +260,7 @@ export default function ApplyPage() {
   // ── Success Screen ──
   if (submitted) {
     return (
-      <div className="min-h-screen flex flex-col" style={{ background: "var(--color-surface, #FFFDF7)" }}>
+      <div className="min-h-screen flex flex-col" style={{ background: "var(--color-surface, var(--ss-bg))" }}>
         <MarketingNav />
         <div className="flex-1 flex items-center justify-center px-4 py-12">
           <motion.div
@@ -274,7 +274,7 @@ export default function ApplyPage() {
               animate={{ scale: 1 }}
               transition={{ type: "spring", stiffness: 240, damping: 18, delay: 0.1 }}
               className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
-              style={{ background: "#ECFDF5", color: "#065F46" }}
+              style={{ background: "var(--ss-success-tint)", color: "var(--ss-success-ink)" }}
             >
               <PartyPopper size={38} />
             </motion.div>
@@ -323,7 +323,7 @@ export default function ApplyPage() {
   const StepIcon = currentStepDef.icon;
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: "var(--color-surface, #FFFDF7)" }}>
+    <div className="min-h-screen flex flex-col" style={{ background: "var(--color-surface, var(--ss-bg))" }}>
       {/* Canonical Marketing Navigation */}
       <MarketingNav />
 
@@ -355,7 +355,7 @@ export default function ApplyPage() {
               onClick={() => handleStepJump(i)}
               className="h-2 rounded-full transition-all duration-300 w-full"
               style={{
-                background: i <= step ? "var(--color-orange-500, #E8891C)" : "var(--color-cream-200, #EBE5D8)",
+                background: i <= step ? "var(--color-orange-500, var(--ss-accent))" : "var(--color-cream-200, #EBE5D8)",
                 cursor: i <= step ? "pointer" : "default",
               }}
               title={`Step ${i + 1}: ${s.title}`}

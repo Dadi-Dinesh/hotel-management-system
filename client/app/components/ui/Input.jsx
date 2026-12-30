@@ -1,6 +1,6 @@
 "use client";
 
-/** Design-system text input — 14px radius, accent focus ring, optional leading icon. */
+/** Design-system text input — shared field styling, optional leading icon. */
 export default function Input({ label, id, error, icon: Icon, className = "", ...props }) {
   return (
     <div className="w-full">
@@ -20,7 +20,7 @@ export default function Input({ label, id, error, icon: Icon, className = "", ..
         )}
         <input
           id={id}
-          className={`ss-input ss-body w-full h-12 ${Icon ? "pl-11" : "pl-4"} pr-4 ${className}`}
+          className={`ss-input w-full h-11 ${Icon ? "pl-11" : "pl-4"} pr-4 ${className}`}
           style={{
             background: "var(--ss-surface)",
             border: `1px solid ${error ? "var(--ss-danger)" : "var(--ss-border)"}`,

@@ -78,9 +78,9 @@ export default function InviteClaimPage() {
           <div className="text-center py-10">
             <div
               className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4"
-              style={{ background: "#FEF2F2" }}
+              style={{ background: "var(--ss-danger-tint)" }}
             >
-              <AlertTriangle size={28} color="#991B1B" />
+              <AlertTriangle size={28} color="var(--ss-danger-ink)" />
             </div>
             <h1 className="text-xl font-bold mb-2" style={{ fontFamily: "var(--font-heading)", color: "var(--color-brown-900)" }}>
               Invite Unavailable

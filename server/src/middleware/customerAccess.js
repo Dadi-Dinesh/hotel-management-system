@@ -1,4 +1,6 @@
 const { verifyCustomerAccess } = require("../services/customerAccess");
+const AppError = require("../utils/AppError");
+
 function customerAccess({ allowClosed = false } = {}) {
   return async (req, res, next) => {
     try {
@@ -7,7 +9,8 @@ function customerAccess({ allowClosed = false } = {}) {
       req.customerContext = await verifyCustomerAccess(req.headers["x-customer-access"] || req.body?.customerAccess, sessionId, { allowClosed });
       next();
     } catch (error) {
-      res.status(error.status || 403).json({ success: false, message: error.status ? error.message : "Customer access denied." });
+      if (!(error instanceof AppError)) return next(error);
+      return res.status(error.statusCode).json({ success: false, message: error.message });
     }
   };
 }

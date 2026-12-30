@@ -517,7 +517,7 @@ export default function MenuManagementPage() {
                         onClick={() => toggleItemSelected(item.id)}
                         aria-label={isSelected ? `Deselect ${item.name}` : `Select ${item.name}`}
                         className="absolute top-2 left-2 w-6 h-6 rounded-md flex items-center justify-center"
-                        style={{ background: isSelected ? "var(--ss-accent)" : "rgba(255,253,248,0.9)", border: "1px solid var(--ss-border)" }}
+                        style={{ background: isSelected ? "var(--ss-accent)" : "color-mix(in srgb, var(--ss-surface) 90%, transparent)", border: "1px solid var(--ss-border)" }}
                       >
                         {isSelected && <span style={{ color: "var(--ss-on-accent)", fontSize: 12, lineHeight: 1 }}>✓</span>}
                       </button>
@@ -571,7 +571,7 @@ export default function MenuManagementPage() {
       {/* Item Modal */}
       {showItemModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={() => setShowItemModal(false)}>
-          <div className="absolute inset-0" style={{ background: "rgba(61, 39, 16, 0.4)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
+          <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 40%, transparent)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
           <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl p-6 animate-scale-in" style={{ background: "var(--color-cream-50)" }} onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)", color: "var(--color-brown-900)" }}>{editingItem ? "Edit Item" : "Add Item"}</h3>
@@ -644,7 +644,7 @@ export default function MenuManagementPage() {
       {/* Category Modal */}
       {showCategoryModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center px-4" onClick={() => setShowCategoryModal(false)}>
-          <div className="absolute inset-0" style={{ background: "rgba(61, 39, 16, 0.4)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
+          <div className="absolute inset-0" style={{ background: "color-mix(in srgb, var(--ss-primary) 40%, transparent)", backdropFilter: "blur(2px)", WebkitBackdropFilter: "blur(2px)" }} />
           <div className="relative w-full max-w-sm rounded-2xl p-6 animate-scale-in" style={{ background: "var(--color-cream-50)" }} onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="text-lg font-bold" style={{ fontFamily: "var(--font-heading)", color: "var(--color-brown-900)" }}>{editingCategory ? "Edit Category" : "Add Category"}</h3>

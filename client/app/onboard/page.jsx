@@ -18,7 +18,7 @@ export default function OnboardRedirectPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6" style={{ background: "var(--color-surface, #FFFDF7)" }}>
+    <div className="min-h-screen flex items-center justify-center px-6" style={{ background: "var(--color-surface, var(--ss-bg))" }}>
       <div className="max-w-md w-full bg-white rounded-3xl border p-8 text-center shadow-sm" style={{ borderColor: "var(--color-border-light)" }}>
         <div className="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-4" style={{ background: "var(--color-cream-100)", color: "var(--color-orange-500)" }}>
           <ShieldCheck size={32} />

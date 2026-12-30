@@ -1,12 +1,12 @@
 "use client";
 
 const PADDING_CLASSES = {
-  sm: "p-6",
-  md: "p-8",
-  lg: "p-8 sm:p-12",
+  sm: "p-4 sm:p-5",
+  md: "p-5 sm:p-6",
+  lg: "p-6 sm:p-8",
 };
 
-/** Design-system card surface — soft border, 24px radius, gentle elevation. */
+/** Design-system card surface — shared border, radius and elevation. */
 export default function Card({
   as: Tag = "div",
   padding = "md",

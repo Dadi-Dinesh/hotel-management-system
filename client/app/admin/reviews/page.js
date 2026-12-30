@@ -12,9 +12,9 @@ import RatingDistribution from "../../components/admin/RatingDistribution";
 import ExportButton from "../../components/admin/ExportButton";
 
 const sentimentFor = (rating) => {
-  if (rating >= 4) return { label: "Positive", bg: "#ECFDF5", color: "#065F46", border: "#A7F3D0" };
-  if (rating === 3) return { label: "Neutral", bg: "#FFFBEB", color: "#92400E", border: "#FDE68A" };
-  return { label: "Negative", bg: "#FEF2F2", color: "#991B1B", border: "#FECACA" };
+  if (rating >= 4) return { label: "Positive", bg: "var(--ss-success-tint)", color: "var(--ss-success-ink)", border: "#A7F3D0" };
+  if (rating === 3) return { label: "Neutral", bg: "#FFFBEB", color: "var(--ss-warning-ink)", border: "#FDE68A" };
+  return { label: "Negative", bg: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)", border: "#FECACA" };
 };
 
 export default function AdminReviewsPage() {

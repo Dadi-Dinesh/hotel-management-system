@@ -4,17 +4,17 @@ import { Toaster } from "react-hot-toast";
 import { SocketProvider } from "./components/SocketProvider";
 import { NetworkProvider } from "./components/NetworkProvider";
 import { ServiceWorkerManager } from "./components/ServiceWorkerManager";
-import { PLATFORM_NAME, PLATFORM_TAGLINE } from "./lib/branding";
+import { PLATFORM_NAME } from "./lib/branding";
 import { SITE_URL } from "./lib/siteUrl";
 
 const outfit = Outfit({
-  variable: "--font-heading",
+  variable: "--font-outfit",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
 });
 
 const inter = Inter({
-  variable: "--font-body",
+  variable: "--font-inter",
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
 });
@@ -55,7 +55,7 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: "#3D2710",
+  themeColor: "#101B1A",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
@@ -79,14 +79,7 @@ export default function RootLayout({ children }) {
           }}
         />
       </head>
-      <body
-        className="min-h-screen antialiased"
-        style={{
-          fontFamily: "var(--font-body)",
-          background: "var(--color-cream-50, #FFFDF7)",
-          color: "var(--color-brown-900, #3D2710)",
-        }}
-      >
+      <body className="min-h-screen antialiased">
         <SocketProvider>
           <ServiceWorkerManager>
             <NetworkProvider>
@@ -105,11 +98,11 @@ export default function RootLayout({ children }) {
               duration: 4000,
               className: "ss-toast",
               style: {
-                background: "var(--ss-surface, #FFFDF8)",
-                color: "var(--ss-primary, #3B220A)",
-                border: "1px solid var(--ss-border, #E4D3B2)",
-                borderRadius: "var(--ss-radius-card, 24px)",
-                boxShadow: "var(--ss-shadow-lg, 0 24px 56px -20px rgba(59,34,10,0.2))",
+                background: "var(--ss-surface)",
+                color: "var(--ss-primary)",
+                border: "1px solid var(--ss-border)",
+                borderRadius: "var(--ss-radius-card)",
+                boxShadow: "var(--ss-shadow-lg)",
                 fontFamily: "var(--font-body)",
                 fontSize: "14px",
                 fontWeight: "600",
@@ -119,14 +112,14 @@ export default function RootLayout({ children }) {
               },
               success: {
                 iconTheme: {
-                  primary: "var(--ss-success, #1B8A5A)",
-                  secondary: "var(--ss-on-accent, #fff)",
+                  primary: "var(--ss-success)",
+                  secondary: "var(--ss-on-accent)",
                 },
               },
               error: {
                 iconTheme: {
-                  primary: "var(--ss-danger, #D64545)",
-                  secondary: "var(--ss-on-accent, #fff)",
+                  primary: "var(--ss-danger)",
+                  secondary: "var(--ss-on-accent)",
                 },
               },
             }}

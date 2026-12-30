@@ -25,11 +25,11 @@ export default function OfflinePage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6" style={{ background: "var(--ss-bg, #F7F4ED)" }}>
+    <div className="min-h-screen flex items-center justify-center px-6" style={{ background: "var(--ss-bg, var(--ss-bg))" }}>
       <div className="text-center max-w-sm">
         <div
           className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
-          style={{ background: "var(--ss-primary, #3B220A)" }}
+          style={{ background: "var(--ss-primary, var(--ss-primary))" }}
         >
           <WifiOff size={30} color="#fff" />
         </div>
@@ -43,10 +43,10 @@ export default function OfflinePage() {
           className="ss-btn inline-flex items-center gap-2 px-6 py-3.5 ss-small font-semibold disabled:opacity-60"
           data-variant="primary"
           style={{
-            background: "var(--ss-accent, #E89017)",
+            background: "var(--ss-accent, var(--ss-accent))",
             color: "var(--ss-on-accent, #fff)",
             borderRadius: "var(--ss-radius-button, 16px)",
-            boxShadow: "var(--ss-shadow-md, 0 16px 40px -16px rgba(59,34,10,0.16))",
+            boxShadow: "var(--ss-shadow-md, 0 16px 40px -16px color-mix(in srgb, var(--ss-primary) 16%, transparent))",
           }}
         >
           <RefreshCcw size={16} className={checking ? "animate-spin" : ""} /> {checking ? "Checking..." : "Try Again"}

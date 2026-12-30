@@ -11,7 +11,7 @@
 const { z } = require("zod");
 
 const loginSchema = z.object({
-  email: z.email("A valid email address is required."),
+  email: z.string().trim().pipe(z.email("A valid email address is required.")),
   password: z.string().min(1, "Password is required."),
 });
 

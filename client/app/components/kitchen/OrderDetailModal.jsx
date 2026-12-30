@@ -38,20 +38,20 @@ export default function OrderDetailModal({ order, onClose }) {
         initial={{ opacity: 0, scale: 0.95, y: 12 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.2, ease: "easeOut" }}
-        className="w-full max-w-md bg-slate-950 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col"
+        className="w-full max-w-md bg-[var(--ss-charcoal)] border border-slate-700 rounded-2xl overflow-hidden shadow-2xl max-h-[85vh] flex flex-col"
       >
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 flex-shrink-0">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-[var(--ss-charcoal-border)] flex-shrink-0">
           <div>
             <h2 className="text-lg font-black uppercase tracking-wide text-white">
               Table {tableCode} · Order #{order.orderNumber}
             </h2>
-            <p className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-0.5">
+            <p className="text-[11px] font-bold text-[var(--ss-on-dark)] uppercase tracking-wider mt-0.5">
               Session {shortSessionRef(order.sessionId || order.session?.id)}
             </p>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
+            className="w-8 h-8 rounded-lg flex items-center justify-center text-[var(--ss-on-dark)] hover:text-white hover:bg-[var(--ss-charcoal-border)] transition-colors"
             aria-label="Close"
           >
             <X size={18} />
@@ -60,14 +60,14 @@ export default function OrderDetailModal({ order, onClose }) {
 
         <div className="p-5 overflow-y-auto space-y-4">
           <div className="flex items-center justify-between text-sm">
-            <span className="flex items-center gap-1.5 text-slate-400 font-bold">
+            <span className="flex items-center gap-1.5 text-[var(--ss-on-dark)] font-bold">
               <Clock size={14} /> Received {timeStr}
             </span>
             <KitchenTimer since={order.createdAt} />
           </div>
 
           {waiterName && (
-            <p className="text-xs font-bold text-slate-400 uppercase tracking-wide">
+            <p className="text-xs font-bold text-[var(--ss-on-dark)] uppercase tracking-wide">
               Waiter: <span className="text-slate-200">{waiterName}</span>
             </p>
           )}
@@ -76,13 +76,13 @@ export default function OrderDetailModal({ order, onClose }) {
             {groupedItems.map((item) => (
               <div
                 key={item.key}
-                className="flex items-center justify-between gap-3 p-2.5 rounded-lg border border-slate-800 bg-slate-900"
+                className="flex items-center justify-between gap-3 p-2.5 rounded-lg border border-[var(--ss-charcoal-border)] bg-[var(--ss-charcoal-raised)]"
               >
                 <div className="flex items-center gap-2 min-w-0">
                   <span
                     className="w-3 h-3 rounded-sm flex-shrink-0 border"
                     style={{
-                      background: item.isVeg ? "#065F46" : "#7F1D1D",
+                      background: item.isVeg ? "var(--ss-success-ink)" : "#7F1D1D",
                       borderColor: item.isVeg ? "#10B981" : "#EF4444",
                     }}
                     aria-label={item.isVeg ? "Veg" : "Non-Veg"}

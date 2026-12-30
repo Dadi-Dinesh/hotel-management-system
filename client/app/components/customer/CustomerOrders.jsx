@@ -1,4 +1,5 @@
 "use client";
+import { customerError } from "../../lib/customerError.mjs";
 import { customerJoinPayload } from "../../lib/customerAccess";
 
 import { useEffect, useState, useCallback, useRef } from "react";
@@ -84,9 +85,7 @@ function OrdersPage() {
       setLoadError("");
     } catch (error) {
       setLoadError(
-        error.response?.data?.message ||
-          error.message ||
-          "Could not load orders. Please retry.",
+        customerError(error, "Could not load orders. Please retry."),
       );
     } finally {
       setLoading(false);
@@ -160,11 +159,11 @@ function OrdersPage() {
           "You're offline — your bill request will be sent automatically once you're back online.",
       });
       if (result.queued) return;
-      toast.success("Bill requested! The waiter will bring it shortly. 🧾");
+      toast.success("Bill requested. Staff will bring it to your table.");
       setBillRequestedJustNow(true);
       fetchSession();
     } catch (error) {
-      toast.error(error.response?.data?.message || "Failed to request bill");
+      toast.error(customerError(error, "Could not request the bill. Check your orders or ask staff."));
     } finally {
       billLock.current = false;
       setRequestingBill(false);
@@ -336,7 +335,8 @@ function OrdersPage() {
             <button onClick={fetchSession}>Retry</button>
           </div>
         )}
-        <div className="flex items-center justify-end mb-2">
+        <div className={styles.orderHeader}>
+          <div><h2 className="ss-h2">Your orders</h2><p className="ss-small">Track preparation and request your bill.</p></div>
           <button
             onClick={fetchSession}
             aria-label="Refresh orders"
@@ -461,7 +461,7 @@ function OrdersPage() {
           style={{
             background: "var(--ss-surface)",
             borderColor: "var(--ss-border)",
-            boxShadow: "0 -8px 24px -12px rgba(59,34,10,0.12)",
+            boxShadow: "0 -8px 24px -12px color-mix(in srgb, var(--ss-primary) 12%, transparent)",
           }}
         >
           <div className="max-w-5xl mx-auto">
@@ -560,7 +560,7 @@ function OrdersPage() {
             <div
               className="absolute inset-0"
               style={{
-                background: "rgba(59, 34, 10, 0.5)",
+                background: "color-mix(in srgb, var(--ss-primary) 50%, transparent)",
                 backdropFilter: "blur(4px)",
                 WebkitBackdropFilter: "blur(4px)",
               }}

@@ -20,9 +20,8 @@ interface HeatmapProps {
 function intensityColor(count: number, max: number) {
   if (max <= 0 || count === 0) return "var(--color-cream-100)";
   const ratio = count / max;
-  // Interpolate from a light warm tone to the brand orange/brown at full intensity.
   const alpha = 0.15 + ratio * 0.85;
-  return `rgba(232, 137, 28, ${alpha.toFixed(2)})`;
+  return `color-mix(in srgb, var(--ss-accent) ${Math.round(alpha * 100)}%, var(--ss-surface))`;
 }
 
 export default function Heatmap({ days, cells, maxCount, loading }: HeatmapProps) {
@@ -82,7 +81,7 @@ export default function Heatmap({ days, cells, maxCount, loading }: HeatmapProps
         <span className="flex items-center gap-1.5">
           Less
           {[0.15, 0.4, 0.65, 1].map((a) => (
-            <span key={a} className="w-3 h-3 rounded-sm" style={{ background: `rgba(232, 137, 28, ${a})` }} />
+            <span key={a} className="w-3 h-3 rounded-sm" style={{ background: `color-mix(in srgb, var(--ss-accent) ${Math.round(a * 100)}%, var(--ss-surface))` }} />
           ))}
           More
         </span>

@@ -92,8 +92,8 @@ export default function AskAI() {
             <p
               className="text-sm font-semibold leading-relaxed p-2.5 rounded-lg"
               style={{
-                background: h.matched ? "var(--color-cream-100)" : "#FEF2F2",
-                color: h.matched ? "var(--color-brown-900)" : "#991B1B",
+                background: h.matched ? "var(--color-cream-100)" : "var(--ss-danger-tint)",
+                color: h.matched ? "var(--color-brown-900)" : "var(--ss-danger-ink)",
               }}
             >
               {h.answer}

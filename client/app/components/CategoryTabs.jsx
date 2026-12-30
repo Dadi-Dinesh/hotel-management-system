@@ -1,6 +1,7 @@
 "use client";
 import SearchBar from "./customer/SearchBar";
 import CategoryPill from "./customer/CategoryPill";
+import styles from "./customer/customer.module.css";
 export default function CategoryTabs({
   categories,
   activeCategory,
@@ -15,34 +16,21 @@ export default function CategoryTabs({
   return (
     <section
       aria-label="Find menu items"
-      className="max-w-[1100px] mx-auto w-full px-4 pt-4 space-y-3"
+      className="max-w-[1200px] mx-auto w-full px-[var(--ss-page-gutter)] pt-4 space-y-3"
     >
       <SearchBar
         ref={searchInputRef}
         value={searchQuery}
         onChange={onSearchChange}
       />
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <label className="text-sm font-semibold flex flex-col gap-1">
-          Category
-          <select
-            aria-label="Menu category"
-            value={activeCategory || ""}
-            onChange={(e) => onSelect(e.target.value || null)}
-            className="w-full min-h-11 rounded-xl border p-2"
-            style={{
-              background: "var(--ss-surface)",
-              borderColor: "var(--ss-border)",
-            }}
-          >
-            <option value="">All categories</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.id}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
-        </label>
+      <div className={styles.categoryRail} role="group" aria-label="Menu categories">
+        <CategoryPill active={!activeCategory} onClick={() => onSelect(null)}>All dishes</CategoryPill>
+        {categories.map((category) => (
+          <CategoryPill key={category.id} active={activeCategory === category.id} onClick={() => onSelect(category.id)}>
+            {category.name}
+          </CategoryPill>
+        ))}
+      </div>
         {dietFilterVisible && (
           <div
             role="group"
@@ -64,7 +52,6 @@ export default function CategoryTabs({
             ))}
           </div>
         )}
-      </div>
     </section>
   );
 }

@@ -95,7 +95,7 @@ export default function ApplicationDetailPage() {
           <Link
             href={`/platform/restaurants/${a.restaurant.id}`}
             className="self-start text-sm font-semibold px-4 py-2.5 rounded-xl"
-            style={{ background: "var(--ss-primary)", color: "#FFFDF8" }}
+            style={{ background: "var(--ss-primary)", color: "var(--ss-surface)" }}
           >
             Open client profile →
           </Link>
@@ -103,7 +103,7 @@ export default function ApplicationDetailPage() {
       </div>
 
       {a.status === "REJECTED" && (
-        <div className="mb-6 p-4 rounded-xl text-sm" style={{ background: "#FEF2F2", border: "1px solid #FECACA", color: "#991B1B" }}>
+        <div className="mb-6 p-4 rounded-xl text-sm" style={{ background: "var(--ss-danger-tint)", border: "1px solid #FECACA", color: "var(--ss-danger-ink)" }}>
           <p className="font-semibold">Rejected {formatDate(a.rejectedAt, true)}{a.rejectedBy ? ` by ${a.rejectedBy.name}` : ""}</p>
           <p className="mt-1">{a.rejectionReason || "No reason was given."}</p>
         </div>

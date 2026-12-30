@@ -284,7 +284,7 @@ export default function AdminDashboard() {
         subtitle={activeRestaurant?.name || (isPlatformOwner ? "Platform Administration" : "Restaurant Management")}
       />
 
-      <main className="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 py-6 sm:py-8">
+      <main className="flex-1 max-w-7xl mx-auto w-full px-[var(--ss-page-gutter)] py-6 sm:py-8">
         {/* KPI Cards */}
         <section className="mb-8">
           {loading ? (
@@ -295,13 +295,13 @@ export default function AdminDashboard() {
             </div>
           ) : (
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <StatCard icon={<IndianRupee size={16} />} label="Today's Revenue" value={kpis.todayRevenue} prefix="₹" accent="var(--ss-success)" />
+              <StatCard icon={<IndianRupee size={16} />} label="Today's Revenue" value={kpis.todayRevenue} prefix="₹" accent="var(--ss-success-ink)" />
               <StatCard icon={<ShoppingBag size={16} />} label="Today's Orders" value={kpis.todayOrderCount} accent="var(--ss-accent)" />
-              <StatCard icon={<TrendingUp size={16} />} label="Avg Order Value" value={kpis.aov} prefix="₹" decimals={0} accent="#0284C7" />
-              <StatCard icon={<Users size={16} />} label="Active Tables" value={kpis.activeTables} accent="#7C3AED" />
-              <StatCard icon={<CheckCircle2 size={16} />} label="Completed Sessions" value={kpis.completedSessions} accent="var(--ss-success)" />
+              <StatCard icon={<TrendingUp size={16} />} label="Avg Order Value" value={kpis.aov} prefix="₹" decimals={0} accent="var(--ss-accent)" />
+              <StatCard icon={<Users size={16} />} label="Active Tables" value={kpis.activeTables} accent="var(--ss-accent-dark)" />
+              <StatCard icon={<CheckCircle2 size={16} />} label="Completed Sessions" value={kpis.completedSessions} accent="var(--ss-success-ink)" />
               <StatCard icon={<Clock size={16} />} label="Pending Orders" value={kpis.pendingOrders} accent="var(--ss-danger)" />
-              <StatCard icon={<ChefHat size={16} />} label="Kitchen Load" value={kpis.kitchenLoad} accent="var(--ss-warning)" />
+              <StatCard icon={<ChefHat size={16} />} label="Kitchen Load" value={kpis.kitchenLoad} accent="var(--ss-warning-ink)" />
               <StatCard icon={<Star size={16} />} label="Average Rating" value={kpis.avgRating} decimals={1} suffix=" / 5" accent="var(--ss-accent-dark)" />
             </div>
           )}

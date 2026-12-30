@@ -1,11 +1,14 @@
 "use client";
+import { customerError } from "../../lib/customerError.mjs";
 import { readOrderAttempt, createOrderAttempt } from "../../lib/orderAttempt.mjs";
 import { customerJoinPayload } from "../../lib/customerAccess";
 import { useState, useEffect, useRef, useCallback, useMemo } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
+import { ReceiptText, ShoppingBag } from "lucide-react";
 import api from "../../lib/api";
 import { customerPaths, loadCustomerContext } from "../../lib/customerContext";
+import { DEMO_RESTAURANT } from "../../lib/branding";
 import { isDietFilterApplicable } from "../../lib/menuCategoryType";
 import { money } from "../../lib/customerCart.mjs";
 import { useCart } from "../../hooks/useCart";
@@ -28,10 +31,14 @@ function MenuLoader({ slug, code }) {
   const [error, setError] = useState("");
   const [attempt, setAttempt] = useState(0);
   const paths = customerPaths(slug, code);
+  const demo = paths.restaurantSlug === DEMO_RESTAURANT.slug ? DEMO_RESTAURANT : null;
+  const [restaurant, setRestaurant] = useState(demo);
   useEffect(() => {
     let current = true;
     Promise.all([
-      loadCustomerContext(slug, code),
+      loadCustomerContext(slug, code, (profile) => {
+        if (current) setRestaurant(profile);
+      }),
       api.get(
         slug ? `/restaurants/${encodeURIComponent(slug)}/menu` : "/menu",
         { timeout: 12000 },
@@ -43,9 +50,7 @@ function MenuLoader({ slug, code }) {
       .catch((error) => {
         if (current)
           setError(
-            error.response?.data?.message ||
-              error.message ||
-              "The menu could not be loaded.",
+            customerError(error, "The menu could not be loaded. Please scan the table QR again."),
           );
       });
     return () => {
@@ -55,7 +60,11 @@ function MenuLoader({ slug, code }) {
   if (!data)
     return (
       <div className={styles.page}>
-        <StickyHeader title="Restaurant menu" tableCode={paths.tableCode} />
+        <StickyHeader
+          title={restaurant?.name ? `${restaurant.name} menu` : "Restaurant menu"}
+          logoSrc={restaurant?.logo || demo?.logo}
+          tableCode={paths.tableCode}
+        />
         <main className={styles.main}>
           <div className={styles.notice} role={error ? "alert" : "status"}>
             <h2 className="font-bold">
@@ -154,8 +163,7 @@ function MenuContent({ context, slug }) {
       setSessionError("");
     } catch (error) {
       setSessionError(
-        error.response?.data?.message ||
-          "Order updates could not be loaded. Your last view may be out of date.",
+        customerError(error, "Order updates could not be loaded. Your last view may be out of date."),
       );
     }
   }, [context.session, restaurant.id, table.id, base, router]);
@@ -241,9 +249,8 @@ function MenuContent({ context, slug }) {
       } catch (error) {
         if (retry || !error.response || error.response.status >= 500 || error.response.status === 409) {
           setUncertain(true);
-          throw new Error(
-            "This order needs confirmation. Retry the same request safely or check placed orders with staff.",
-          );
+          setOrderError("This order needs confirmation. Retry the same request safely or check placed orders with staff.");
+          return;
         }
         try {
           sessionStorage.removeItem(pendingKey);
@@ -261,9 +268,7 @@ function MenuContent({ context, slug }) {
       router.push(`${base}/orders`);
     } catch (error) {
       setOrderError(
-        error.response?.data?.message ||
-          error.message ||
-          "Could not place order. Your cart has been kept.",
+        customerError(error, "Could not place order. Your cart has been kept. Check your table session before retrying."),
       );
     } finally {
       submitting.current = false;
@@ -274,14 +279,18 @@ function MenuContent({ context, slug }) {
   return (
     <div className={styles.page}>
       <StickyHeader
-        title={restaurant.shortName || restaurant.name}
-        logoSrc={restaurant.logo}
+        title={`${restaurant.name} menu`}
+        logoSrc={restaurant.logo || (restaurant.slug === DEMO_RESTAURANT.slug || !slug ? DEMO_RESTAURANT.logo : undefined)}
         tableCode={seat ? `${tableCode} · Seat ${seat}` : tableCode}
         onSearchClick={() => searchRef.current?.focus()}
         onCartClick={() => setShowCart(true)}
         cartCount={cart.totalItems}
         cartLabel={cart.totalItems ? money(cart.totalPrice) : undefined}
       />
+      <section className={styles.menuIntro} aria-labelledby="guest-menu-title">
+        <h2 id="guest-menu-title">Explore the menu</h2>
+        {restaurant.cuisine && <p>{restaurant.cuisine}</p>}
+      </section>
       <CategoryTabs
         categories={categories}
         activeCategory={category}
@@ -311,7 +320,7 @@ function MenuContent({ context, slug }) {
         )}
         {session && !isConnected && (
           <div className={styles.notice} role="status">
-            Live updates are reconnecting. You can check your orders manually.
+            <p>Live updates are reconnecting. You can check your orders manually.</p>
             <button onClick={fetchSession}>Refresh orders</button>
           </div>
         )}
@@ -334,9 +343,9 @@ function MenuContent({ context, slug }) {
           </div>
         )}
         <div className={styles.toolbar}>
-          <p role="status" className="text-sm">
-            {filtered.length} menu items
-          </p>
+          <div>
+            <p role="status" className="ss-caption">{filtered.length} {filtered.length === 1 ? "item" : "items"}</p>
+          </div>
           <div className="flex gap-4 flex-wrap">
             {(search || category || diet !== "ALL") && (
               <button onClick={reset} className="min-h-11 text-sm underline">
@@ -345,10 +354,10 @@ function MenuContent({ context, slug }) {
             )}
             {session && (
               <Link
-                className="min-h-11 py-3 text-sm underline"
+                className="btn-secondary"
                 href={`${base}/orders`}
               >
-                Your orders &amp; bill
+                <ReceiptText size={16} aria-hidden="true" /> Your orders &amp; bill
               </Link>
             )}
           </div>
@@ -387,7 +396,7 @@ function MenuContent({ context, slug }) {
       {!!cart.totalItems && !showCart && (
         <div className={styles.bottomBar}>
           <button onClick={() => setShowCart(true)}>
-            <span>View cart · {cart.totalItems} items</span>
+            <span className="flex items-center gap-2"><ShoppingBag size={17} aria-hidden="true" /> View cart · {cart.totalItems}</span>
             <span>{money(cart.totalPrice)}</span>
           </button>
         </div>

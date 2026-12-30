@@ -1,18 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import BrandMark from "../ui/BrandMark";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { PLATFORM_NAME, PLATFORM_LOGO } from "../../lib/branding";
+import { PLATFORM_NAME } from "../../lib/branding";
 import Button from "../ui/Button";
 import styles from "./marketing.module.css";
 
 const LINKS = [
   { href: "/#features", label: "Features" },
-  { href: "/#how-it-works", label: "How It Works" },
-  { href: "/demo", label: "Demo" },
-  { href: "/#faq", label: "FAQ" },
+  { href: "/#how-it-works", label: "How it works" },
+  { href: "/demo", label: "Live demo" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -32,7 +31,7 @@ export default function MarketingNav({ skipTo }) {
     const closeOutside = (event) => {
       if (!headerRef.current?.contains(event.target)) setOpen(false);
     };
-    const desktop = window.matchMedia("(min-width: 1200px)");
+    const desktop = window.matchMedia("(min-width: 960px)");
     const closeOnDesktop = (event) => {
       if (event.matches) setOpen(false);
     };
@@ -60,14 +59,7 @@ export default function MarketingNav({ skipTo }) {
           aria-label={`${PLATFORM_NAME} home`}
           onClick={() => setOpen(false)}
         >
-          <Image
-            src={PLATFORM_LOGO}
-            alt=""
-            width={34}
-            height={34}
-            className="rounded-lg object-contain shadow-xs flex-shrink-0"
-            priority
-          />
+          <BrandMark />
           {PLATFORM_NAME}
         </Link>
         <nav className={styles.desktopNav} aria-label="Main navigation">

@@ -102,7 +102,7 @@ export default function PwaSettingsPanel() {
             onClick={handleClearCache}
             disabled={clearing}
             className="flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider border-2 flex items-center justify-center gap-2"
-            style={{ borderColor: "#DC2626", color: "#DC2626", background: "white" }}
+            style={{ borderColor: "var(--ss-danger)", color: "var(--ss-danger)", background: "white" }}
           >
             <Trash2 size={14} /> {clearing ? "Clearing..." : "Clear Cache"}
           </button>
@@ -135,7 +135,7 @@ function Stat({ label, value, icon: Icon, ok, neutral }) {
   return (
     <div className="p-2.5 rounded-lg" style={{ background: "var(--color-cream-100)" }}>
       <p className="text-[10px] font-bold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>{label}</p>
-      <p className="text-xs font-bold flex items-center gap-1" style={{ color: neutral ? "var(--color-brown-900)" : ok === false ? "#DC2626" : ok ? "var(--color-success)" : "var(--color-brown-900)" }}>
+      <p className="text-xs font-bold flex items-center gap-1" style={{ color: neutral ? "var(--color-brown-900)" : ok === false ? "var(--ss-danger)" : ok ? "var(--color-success)" : "var(--color-brown-900)" }}>
         {Icon && <Icon size={11} />} {value}
       </p>
     </div>

@@ -150,12 +150,13 @@ export default function RestaurantSettingsPage() {
     <div className="min-h-screen flex flex-col" style={{ background: "var(--ss-bg)" }}>
       <DashboardHeader title="Restaurant Settings" subtitle={restaurant?.name} />
 
-      <main className="max-w-2xl mx-auto px-4 py-8">
+      <main className="w-full min-w-0 max-w-2xl mx-auto px-4 py-8">
         {/* Tab switcher */}
         <div className="flex gap-2 overflow-x-auto pb-3 mb-6 -mx-1 px-1">
           {TABS.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
+              aria-pressed={activeTab === key}
               onClick={() => setActiveTab(key)}
               className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all shrink-0"
               style={{
@@ -194,7 +195,7 @@ export default function RestaurantSettingsPage() {
               <>
                 <section className="rounded-2xl p-5 border space-y-4" style={{ borderColor: "var(--color-border-light)", background: "var(--color-cream-50, #fff)" }}>
                   <h2 className="text-sm font-black uppercase tracking-wide" style={{ color: "var(--color-brown-900)" }}>Branding Images</h2>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <ImagePicker
                       label="Logo"
                       preview={logoPreview}
@@ -224,7 +225,7 @@ export default function RestaurantSettingsPage() {
 
                 <section className="rounded-2xl p-5 border space-y-3" style={{ borderColor: "var(--color-border-light)", background: "var(--color-cream-50, #fff)" }}>
                   <h2 className="text-sm font-black uppercase tracking-wide mb-1" style={{ color: "var(--color-brown-900)" }}>Colors</h2>
-                  <div className="grid grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <Field label="Primary Color">
                       <div className="flex items-center gap-2">
                         <input type="color" value={form.primaryColor} onChange={(e) => update({ primaryColor: e.target.value })} className="w-10 h-10 rounded cursor-pointer" />
@@ -251,7 +252,7 @@ export default function RestaurantSettingsPage() {
             {activeTab === "operations" && (
               <section className="rounded-2xl p-5 border space-y-3" style={{ borderColor: "var(--color-border-light)", background: "var(--color-cream-50, #fff)" }}>
                 <h2 className="text-sm font-black uppercase tracking-wide mb-1" style={{ color: "var(--color-brown-900)" }}>Operations</h2>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <Field label="Currency">
                     <select className="input" value={form.currency} onChange={(e) => update({ currency: e.target.value })}>
                       {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
@@ -307,8 +308,8 @@ export default function RestaurantSettingsPage() {
             {activeTab === "pwa" && <PwaSettingsPanel />}
 
             {activeTab === "danger" && (
-              <section className="rounded-2xl p-5 border-2 space-y-4" style={{ borderColor: "#FCA5A5", background: "#FEF2F2" }}>
-                <h2 className="text-sm font-black uppercase tracking-wide flex items-center gap-2" style={{ color: "#991B1B" }}>
+              <section className="rounded-2xl p-5 border-2 space-y-4" style={{ borderColor: "#FCA5A5", background: "var(--ss-danger-tint)" }}>
+                <h2 className="text-sm font-black uppercase tracking-wide flex items-center gap-2" style={{ color: "var(--ss-danger-ink)" }}>
                   <AlertTriangle size={16} /> Danger Zone
                 </h2>
                 <div className="rounded-xl p-4 border" style={{ borderColor: "#FCA5A5", background: "white" }}>
@@ -318,7 +319,7 @@ export default function RestaurantSettingsPage() {
                     </p>
                     <span
                       className="text-[10px] font-black uppercase tracking-wider px-2 py-1 rounded-full"
-                      style={{ background: restaurant?.isActive ? "#ECFDF5" : "#F3F4F6", color: restaurant?.isActive ? "#065F46" : "#6B7280" }}
+                      style={{ background: restaurant?.isActive ? "var(--ss-success-tint)" : "#F3F4F6", color: restaurant?.isActive ? "var(--ss-success-ink)" : "#6B7280" }}
                     >
                       {restaurant?.isActive ? "Live" : "Disabled"}
                     </span>
@@ -332,8 +333,8 @@ export default function RestaurantSettingsPage() {
                       onClick={() => setConfirmingDisable(true)}
                       className="w-full py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 border-2"
                       style={{
-                        borderColor: restaurant?.isActive ? "#DC2626" : "var(--color-success)",
-                        color: restaurant?.isActive ? "#DC2626" : "var(--color-success)",
+                        borderColor: restaurant?.isActive ? "var(--ss-danger)" : "var(--color-success)",
+                        color: restaurant?.isActive ? "var(--ss-danger)" : "var(--color-success)",
                         background: "white",
                       }}
                     >
@@ -341,7 +342,7 @@ export default function RestaurantSettingsPage() {
                     </button>
                   ) : (
                     <div className="space-y-2">
-                      <p className="text-xs font-bold text-center" style={{ color: "#991B1B" }}>
+                      <p className="text-xs font-bold text-center" style={{ color: "var(--ss-danger-ink)" }}>
                         {restaurant?.isActive
                           ? "Are you sure? Customers won't be able to order until you re-enable it."
                           : "Re-enable ordering for customers now?"}
@@ -358,7 +359,7 @@ export default function RestaurantSettingsPage() {
                           onClick={handleToggleActive}
                           disabled={togglingActive}
                           className="flex-1 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider text-white"
-                          style={{ background: restaurant?.isActive ? "#DC2626" : "var(--color-success)" }}
+                          style={{ background: restaurant?.isActive ? "var(--ss-danger)" : "var(--color-success)" }}
                         >
                           {togglingActive ? "Working..." : "Confirm"}
                         </button>

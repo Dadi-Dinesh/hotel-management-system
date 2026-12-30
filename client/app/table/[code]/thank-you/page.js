@@ -75,7 +75,7 @@ export default function ThankYouPage() {
 
         <h1 className="ss-h1 mb-2">Thank You!</h1>
         <p className="ss-body font-semibold mb-6" style={{ color: "var(--ss-accent-dark)" }}>
-          We hope you enjoyed dining with us ❤️
+          We hope you enjoyed dining with us.
         </p>
 
         {/* Restaurant identity */}
@@ -87,7 +87,7 @@ export default function ThankYouPage() {
         </div>
 
         <p className="ss-body mb-1">Your session is complete.</p>
-        <p className="ss-h3 mb-8" style={{ color: "var(--ss-primary)" }}>Visit Again 😊</p>
+        <p className="ss-h3 mb-8" style={{ color: "var(--ss-primary)" }}>See you again</p>
 
         {/* Optional feedback shortcut — links to the real contact page rather
             than pretending to submit somewhere; no session/feedback API call

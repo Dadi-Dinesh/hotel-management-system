@@ -63,7 +63,7 @@ export default function Navbar({
               </div>
             ) : (
               <div
-                className="relative w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 rounded-xl overflow-hidden border shadow-xs bg-[#FFFDF8]"
+                className="relative w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0 rounded-xl overflow-hidden border shadow-xs bg-[var(--ss-surface)]"
                 style={{
                   borderColor: "var(--color-brown-900)",
                 }}

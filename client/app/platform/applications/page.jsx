@@ -88,7 +88,7 @@ function ApplicationsView() {
                 aria-selected={active}
                 onClick={() => selectTab(t.key)}
                 className="px-3 py-1.5 rounded-lg text-sm font-semibold whitespace-nowrap"
-                style={{ background: active ? "var(--ss-primary)" : "transparent", color: active ? "#FFFDF8" : "var(--ss-secondary)" }}
+                style={{ background: active ? "var(--ss-primary)" : "transparent", color: active ? "var(--ss-surface)" : "var(--ss-secondary)" }}
               >
                 {t.label}
                 {counts && <span className="ml-1 tabular-nums opacity-80">({counts[t.countKey] ?? 0})</span>}

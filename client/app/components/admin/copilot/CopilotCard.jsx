@@ -32,7 +32,7 @@ export default function CopilotCard({ icon, title, text, accent = "var(--ss-acce
       <div className="flex items-center justify-between">
         <span
           className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
-          style={{ background: `${accent}1A`, color: accent }}
+          style={{ background: `color-mix(in srgb, ${accent} 12%, transparent)`, color: accent }}
         >
           {icon}
         </span>

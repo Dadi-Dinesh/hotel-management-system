@@ -1,28 +1,22 @@
-/**
- * Global error handler middleware (Phase 12 — hardened for production).
- *
- * Every specific, pre-existing case below (Prisma P2002/P2025, JWT errors,
- * Multer file-size) is untouched — same status codes, same messages, same
- * behavior as before this phase.
- *
- * What's new is the *fallback* branch: an error only reaches it when it's
- * NOT one of those recognized cases. In production, its raw `.message` is
- * only shown to the client when the error explicitly set a 4xx status (a
- * deliberate, safe validation/business message — e.g. AppError, or the
- * CORS origin check) or is flagged `isOperational`. Anything else — an
- * unexpected crash defaulting to 500 — always gets a generic message in
- * production, while the full error (with stack) is still logged
- * server-side for debugging. Development always sees the real message.
- */
 const logger = require("../utils/logger");
 
-const IS_PRODUCTION = process.env.NODE_ENV === "production";
+const AppError = require("../utils/AppError");
 
 const errorHandler = (err, req, res, next) => {
-  if (IS_PRODUCTION) {
-    logger.error("HTTP request failed", { method: req.method, code: err.code, statusCode: err.statusCode });
-  } else {
-    logger.error("HTTP request failed", { method: req.method, name: err.name, statusCode: err.statusCode });
+  if (res.headersSent) return next(err);
+  logger.error("HTTP request failed", {
+    method: req.method,
+    route: req.route?.path,
+    code: err.code,
+    name: err.name,
+    statusCode: err.statusCode,
+  });
+
+  if (["P2021", "P2022", "P1001", "P1002", "P2024"].includes(err.code || err.errorCode)) {
+    return res.status(503).json({
+      success: false,
+      message: "Service is temporarily unavailable. Please try again shortly.",
+    });
   }
 
   // Prisma-specific errors
@@ -30,7 +24,6 @@ const errorHandler = (err, req, res, next) => {
     return res.status(409).json({
       success: false,
       message: "A record with this value already exists.",
-      field: err.meta?.target,
     });
   }
 
@@ -64,14 +57,20 @@ const errorHandler = (err, req, res, next) => {
     });
   }
 
-  // Fallback — everything not specifically recognized above.
-  const statusCode = err.statusCode || 500;
-  const isSafeToShow = err.isOperational === true || statusCode < 500;
-  const message = !IS_PRODUCTION || isSafeToShow ? err.message || "An error occurred." : "Something went wrong on our end. Please try again.";
-
-  if (!res.headersSent) {
-    res.status(statusCode).json({ success: false, message });
+  if (err instanceof AppError) {
+    return res.status(err.statusCode).json({ success: false, message: err.message });
   }
+  const publicErrors = {
+    400: "The request is invalid.",
+    403: "Access to this request is denied.",
+    413: "The request is too large.",
+    415: "The request format is not supported.",
+  };
+  const status = err.statusCode || err.status;
+  if (Object.hasOwn(publicErrors, status)) {
+    return res.status(status).json({ success: false, message: publicErrors[status] });
+  }
+  return res.status(500).json({ success: false, message: "Something went wrong on our end. Please try again." });
 };
 
 module.exports = errorHandler;

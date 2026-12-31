@@ -96,7 +96,7 @@ function KitchenTicket({
                 className="w-2.5 h-2.5 rounded-sm flex-shrink-0 border"
                 style={{
                   background: item.isVeg ? "var(--ss-success-ink)" : "#7F1D1D",
-                  borderColor: item.isVeg ? "#10B981" : "#EF4444",
+                  borderColor: item.isVeg ? "#B58B68" : "#EF4444",
                 }}
                 aria-hidden="true"
               />

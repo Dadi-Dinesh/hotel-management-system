@@ -13,7 +13,7 @@ import toast from "react-hot-toast";
 const STATUS_STYLES = {
   ACTIVE: { bg: "var(--ss-success-tint)", color: "var(--ss-success-ink)", border: "#A7F3D0", label: "Active" },
   SCHEDULED: { bg: "var(--ss-accent-tint)", color: "var(--ss-accent-dark)", border: "#BFDBFE", label: "Scheduled" },
-  EXPIRED: { bg: "#F3F4F6", color: "#6B7280", border: "#E5E7EB", label: "Expired" },
+  EXPIRED: { bg: "#F3F4F6", color: "#6B7280", border: "#E6D9CA", label: "Expired" },
   DISABLED: { bg: "var(--ss-danger-tint)", color: "var(--ss-danger-ink)", border: "#FECACA", label: "Disabled" },
 };
 

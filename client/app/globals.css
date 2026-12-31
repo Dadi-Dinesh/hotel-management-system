@@ -3,22 +3,22 @@
 
 /* Shared product palette and interaction scales. */
 :root {
-  --ss-bg: #F8FAF9;
+  --ss-bg: #F5EFE6;
   --ss-surface: #FFFFFF;
-  --ss-primary: #111827;
-  --ss-charcoal: #101B1A;
-  --ss-charcoal-raised: #1A2926;
-  --ss-charcoal-border: #334841;
-  --ss-emerald: #10B981;
-  --ss-secondary: #64748B;
-  --ss-border: #E5E7EB;
-  --ss-border-strong: #94A3B8;
-  --ss-accent: #047857;
-  --ss-accent-dark: #065F46;
-  --ss-accent-tint: #ECFDF5;
+  --ss-primary: #2B211B;
+  --ss-charcoal: #3B261B;
+  --ss-charcoal-raised: #4A3023;
+  --ss-charcoal-border: #70452D;
+  --ss-emerald: #B58B68;
+  --ss-secondary: #78695E;
+  --ss-border: #E6D9CA;
+  --ss-border-strong: #B58B68;
+  --ss-accent: #70452D;
+  --ss-accent-dark: #4A3023;
+  --ss-accent-tint: #E9DDCC;
   --ss-on-accent: #FFFFFF;
-  --ss-on-dark: #C2D4CD;
-  --ss-success: #16A34A;
+  --ss-on-dark: #E9DDCC;
+  --ss-success: #16804A;
   --ss-warning: #D97706;
   --ss-danger: #DC2626;
   --ss-success-ink: #166534;
@@ -28,10 +28,10 @@
   --ss-warning-tint: #FFFBEB;
   --ss-danger-tint: #FEF2F2;
   --ss-focus-ring: var(--ss-accent);
-  --ss-overlay: rgb(16 27 26 / 55%);
-  --ss-shadow-sm: 0 1px 2px rgb(16 27 26 / 5%);
-  --ss-shadow-md: 0 6px 20px rgb(16 27 26 / 8%);
-  --ss-shadow-lg: 0 16px 40px rgb(16 27 26 / 12%);
+  --ss-overlay: rgb(59 38 27 / 55%);
+  --ss-shadow-sm: 0 1px 2px rgb(59 38 27 / 5%);
+  --ss-shadow-md: 0 6px 20px rgb(59 38 27 / 8%);
+  --ss-shadow-lg: 0 16px 40px rgb(59 38 27 / 12%);
   --ss-radius-button: 8px;
   --ss-radius-input: 8px;
   --ss-radius-card: 12px;

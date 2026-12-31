@@ -7,7 +7,7 @@
 // 0–5 green, 5–10 yellow, 10–15 orange, 15+ red.
 export function getElapsedColor(elapsedMs) {
   const minutes = elapsedMs / 60000;
-  if (minutes < 5) return { bg: "#064E3B", text: "#6EE7B7", border: "#10B981", label: "green" };
+  if (minutes < 5) return { bg: "#064E3B", text: "#6EE7B7", border: "#B58B68", label: "green" };
   if (minutes < 10) return { bg: "#78350F", text: "#FDE68A", border: "#F59E0B", label: "yellow" };
   if (minutes < 15) return { bg: "#7C2D12", text: "#FDBA74", border: "#EA580C", label: "orange" };
   return { bg: "#7F1D1D", text: "#FCA5A5", border: "#EF4444", label: "red" };

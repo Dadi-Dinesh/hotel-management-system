@@ -13,5 +13,7 @@ test("customer errors do not display upstream Prisma messages or local paths", (
 test("customer errors distinguish invalid QR access from a temporary outage", () => {
   assert.match(customerError({ response: { status: 403 } }), /Scan the QR code/);
   assert.match(customerError({ response: { status: 503 } }), /temporarily unavailable/);
-  assert.match(customerError({ code: "ERR_NETWORK" }), /connection/);
+  assert.match(customerError({ code: "ERR_NETWORK" }), /couldn’t connect right now/);
+  assert.match(customerError({ response: { status: 401 } }), /session has expired/);
+  assert.match(customerError({ response: { status: 404 } }), /check your table number/);
 });

@@ -106,7 +106,7 @@ function getCategoryTheme(categoryName = "", isVeg = true) {
     return {
       headerBg: "#DCFCE7", // soft green-100
       headerText: "var(--ss-success-ink)", // green-800
-      accentColor: "#16A34A", // green-600
+      accentColor: "#16804A", // green-600
       badgeBg: "#F4FBF7",
       badgeText: "var(--ss-success-ink)",
       badgeBorder: "#BBF7D0",
@@ -146,7 +146,7 @@ function getCategoryTheme(categoryName = "", isVeg = true) {
     ? {
         headerBg: "#DCFCE7",
         headerText: "var(--ss-success-ink)",
-        accentColor: "#16A34A",
+        accentColor: "#16804A",
         badgeBg: "#F4FBF7",
         badgeText: "var(--ss-success-ink)",
         badgeBorder: "#BBF7D0",
@@ -824,7 +824,7 @@ export default function KitchenDashboard() {
         <div className="h-11 flex-shrink-0 px-3 flex items-center gap-2 overflow-x-auto bg-[var(--ss-charcoal)] border-b border-[var(--ss-charcoal-border)]">
           <StatChip icon={<TrendingUp size={13} />} label="Today's Orders" value={kitchenStats.todayOrders} color="var(--ss-emerald)" />
           <StatChip icon={<ChefHat size={13} />} label="Preparing" value={kitchenStats.preparing} color="#F59E0B" />
-          <StatChip icon={<CheckCircle2 size={13} />} label="Ready" value={kitchenStats.ready} color="#10B981" />
+          <StatChip icon={<CheckCircle2 size={13} />} label="Ready" value={kitchenStats.ready} color="#B58B68" />
           <StatChip icon={<Timer size={13} />} label="Avg Prep Time" value={`${kitchenStats.avgPrepMinutes}m`} color="#A78BFA" />
           <StatChip icon={<Flame size={13} />} label="High Priority" value={kitchenStats.highPriority} color="#FB923C" />
         </div>
@@ -863,7 +863,7 @@ export default function KitchenDashboard() {
               {[
                 { key: "NEW", title: "New", icon: <Clock size={14} />, orders: newColumnOrders, accent: "var(--ss-emerald)" },
                 { key: "PREPARING", title: "Preparing", icon: <Flame size={14} />, orders: preparingColumnOrders, accent: "#F59E0B" },
-                { key: "READY", title: "Ready", icon: <CheckCircle2 size={14} />, orders: readyColumnTickets.map((t) => t.order), accent: "#10B981" },
+                { key: "READY", title: "Ready", icon: <CheckCircle2 size={14} />, orders: readyColumnTickets.map((t) => t.order), accent: "#B58B68" },
               ].map((col) => (
                 <div
                   key={col.key}

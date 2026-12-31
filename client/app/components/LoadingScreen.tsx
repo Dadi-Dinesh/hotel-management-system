@@ -14,10 +14,10 @@ interface LoadingScreenProps {
 export function VegBadge({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`w-4 h-4 sm:w-5 sm:h-5 bg-[#064e3b]/90 border border-[#10b981] flex items-center justify-center rounded-[3px] shadow-md backdrop-blur-xs ${className}`}
+      className={`w-4 h-4 sm:w-5 sm:h-5 bg-[#064e3b]/90 border border-[#B58B68] flex items-center justify-center rounded-[3px] shadow-md backdrop-blur-xs ${className}`}
       title="Vegetarian"
     >
-      <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#10b981]" />
+      <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#B58B68]" />
     </div>
   );
 }
@@ -139,9 +139,9 @@ export function Paneer({ className = "" }: { className?: string }) {
       <path d="M50 53 L 64 60 L 80 52 L 66 45 Z" fill="#b45309" opacity="0.4" />
 
       {/* Cilantro garnish */}
-      <circle cx="56" cy="48" r="2" fill="#16a34a" />
+      <circle cx="56" cy="48" r="2" fill="#16804A" />
       <circle cx="62" cy="46" r="1.5" fill="#15803d" />
-      <circle cx="70" cy="54" r="1.8" fill="#16a34a" />
+      <circle cx="70" cy="54" r="1.8" fill="#16804A" />
     </svg>
   );
 }

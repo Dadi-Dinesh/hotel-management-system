@@ -29,7 +29,7 @@ export function renderReceiptHtml(data: ReceiptData, paperWidth: PaperWidth): st
   const itemRows = data.items
     .map((item) =>
       isA4
-        ? `<tr style="border-bottom:1px solid #e5e7eb;">
+        ? `<tr style="border-bottom:1px solid #E6D9CA;">
             <td style="padding:8px;font-size:13px;">${vegIcon(item.isVeg, 11)}${escapeHtml(item.name)}</td>
             <td style="padding:8px;text-align:center;font-size:13px;">${item.quantity}</td>
             ${data.documentType === "BILL" ? `<td style="padding:8px;text-align:right;font-size:13px;">${money(item.total)}</td>` : ""}

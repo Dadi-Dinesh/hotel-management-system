@@ -83,7 +83,7 @@ export default function OrderDetailModal({ order, onClose }) {
                     className="w-3 h-3 rounded-sm flex-shrink-0 border"
                     style={{
                       background: item.isVeg ? "var(--ss-success-ink)" : "#7F1D1D",
-                      borderColor: item.isVeg ? "#10B981" : "#EF4444",
+                      borderColor: item.isVeg ? "#B58B68" : "#EF4444",
                     }}
                     aria-label={item.isVeg ? "Veg" : "Non-Veg"}
                   />
